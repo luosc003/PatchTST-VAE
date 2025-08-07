@@ -1,0 +1,827 @@
+2025-07-18 20:09:49,536 [INFO] Logging setup complete. Logs will be saved to /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 20:09:49,540 [INFO] Starting full pipeline execution...
+2025-07-18 20:09:49,542 [INFO] Solving the swing equation differential equation...
+2025-07-18 20:09:49,754 [INFO] Data successfully generated and saved to /home/luosc/code/python/RL/data/grid_frequency_data.csv
+2025-07-18 20:09:50,174 [INFO] Plot saved to /home/luosc/code/python/RL/data/generated_data_plot.png
+2025-07-18 20:09:50,174 [INFO] --- Stage 1: Training the Predictor (PatchTST with VAE-style Uncertainty) ---
+2025-07-18 20:09:50,184 [INFO] Scaler saved to /home/luosc/code/python/RL/saved_models/patchtst_uncertainty/scaler.joblib
+2025-07-18 20:10:15,285 [INFO] Logging setup complete. Logs will be saved to /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 20:10:15,286 [INFO] Starting full pipeline execution...
+2025-07-18 20:10:15,287 [INFO] Solving the swing equation differential equation...
+2025-07-18 20:10:15,468 [INFO] Data successfully generated and saved to /home/luosc/code/python/RL/data/grid_frequency_data.csv
+2025-07-18 20:10:15,776 [INFO] Plot saved to /home/luosc/code/python/RL/data/generated_data_plot.png
+2025-07-18 20:10:15,776 [INFO] --- Stage 1: Training the Predictor (PatchTST with VAE-style Uncertainty) ---
+2025-07-18 20:10:15,786 [INFO] Scaler saved to /home/luosc/code/python/RL/saved_models/patchtst_uncertainty/scaler.joblib
+2025-07-18 20:10:16,736 [INFO] Starting predictor training on cuda for 20 epochs...
+2025-07-18 20:10:24,955 [INFO] Epoch 1: Avg Train Loss: -0.408373, Avg Val Loss: -1.414961
+2025-07-18 20:10:25,008 [INFO] Model improved and saved to /home/luosc/code/python/RL/saved_models/patchtst_uncertainty/predictor.pth (Val Loss: -1.414961)
+2025-07-18 20:10:32,467 [INFO] Epoch 2: Avg Train Loss: -1.125577, Avg Val Loss: -1.293089
+2025-07-18 20:10:40,072 [INFO] Epoch 3: Avg Train Loss: -1.337065, Avg Val Loss: -1.415446
+2025-07-18 20:10:40,102 [INFO] Model improved and saved to /home/luosc/code/python/RL/saved_models/patchtst_uncertainty/predictor.pth (Val Loss: -1.415446)
+2025-07-18 20:10:47,311 [INFO] Epoch 4: Avg Train Loss: -1.464352, Avg Val Loss: -1.540194
+2025-07-18 20:10:47,340 [INFO] Model improved and saved to /home/luosc/code/python/RL/saved_models/patchtst_uncertainty/predictor.pth (Val Loss: -1.540194)
+2025-07-18 20:10:54,867 [INFO] Epoch 5: Avg Train Loss: -1.561106, Avg Val Loss: -1.761129
+2025-07-18 20:10:54,903 [INFO] Model improved and saved to /home/luosc/code/python/RL/saved_models/patchtst_uncertainty/predictor.pth (Val Loss: -1.761129)
+2025-07-18 20:11:02,531 [INFO] Epoch 6: Avg Train Loss: -1.648966, Avg Val Loss: -0.775500
+2025-07-18 20:11:10,526 [INFO] Epoch 7: Avg Train Loss: -1.731401, Avg Val Loss: -1.347285
+2025-07-18 20:11:18,166 [INFO] Epoch 8: Avg Train Loss: -1.796092, Avg Val Loss: -1.986799
+2025-07-18 20:11:18,224 [INFO] Model improved and saved to /home/luosc/code/python/RL/saved_models/patchtst_uncertainty/predictor.pth (Val Loss: -1.986799)
+2025-07-18 20:11:25,853 [INFO] Epoch 9: Avg Train Loss: -1.871729, Avg Val Loss: -1.355893
+2025-07-18 20:11:33,506 [INFO] Epoch 10: Avg Train Loss: -1.879854, Avg Val Loss: -0.510519
+2025-07-18 20:11:40,835 [INFO] Epoch 11: Avg Train Loss: -1.959574, Avg Val Loss: -1.356807
+2025-07-18 20:11:48,093 [INFO] Epoch 12: Avg Train Loss: -1.994547, Avg Val Loss: -1.427829
+2025-07-18 20:11:55,425 [INFO] Epoch 13: Avg Train Loss: -1.980212, Avg Val Loss: -1.175092
+2025-07-18 20:12:02,731 [INFO] Epoch 14: Avg Train Loss: -2.034849, Avg Val Loss: -1.639833
+2025-07-18 20:12:10,009 [INFO] Epoch 15: Avg Train Loss: -2.071252, Avg Val Loss: -1.340517
+2025-07-18 20:12:17,276 [INFO] Epoch 16: Avg Train Loss: -2.014970, Avg Val Loss: -1.795960
+2025-07-18 20:12:24,624 [INFO] Epoch 17: Avg Train Loss: -2.069487, Avg Val Loss: -1.985596
+2025-07-18 20:12:32,146 [INFO] Epoch 18: Avg Train Loss: -2.084153, Avg Val Loss: -0.440008
+2025-07-18 20:12:39,873 [INFO] Epoch 19: Avg Train Loss: -2.101501, Avg Val Loss: -1.279185
+2025-07-18 20:12:47,207 [INFO] Epoch 20: Avg Train Loss: -2.140442, Avg Val Loss: -0.342458
+2025-07-18 20:12:47,219 [INFO] --- Stage 2: Training the Reflector (PPO Agent) with Normalization ---
+2025-07-18 20:12:47,220 [INFO] Loading data, scaler, and pre-trained predictor...
+2025-07-18 20:12:47,385 [INFO] RL agent will be trained on the validation set (3000 points).
+2025-07-18 20:12:47,414 [INFO] Environment wrapped with VecNormalize for state and reward normalization.
+2025-07-18 20:12:47,459 [INFO] Starting PPO training for 100000 timesteps...
+2025-07-18 20:36:12,423 [INFO] PPO Reflector model saved to /home/luosc/code/python/RL/saved_models/ppo_reflector/reflector_model.zip
+2025-07-18 20:36:12,425 [INFO] Normalization statistics saved to /home/luosc/code/python/RL/saved_models/ppo_reflector/vec_normalize.pkl
+2025-07-18 20:36:12,427 [INFO] --- Stage 3: Inference & Visualization with Normalization ---
+2025-07-18 20:36:12,427 [INFO] Loading test data, scaler, and trained models...
+2025-07-18 20:36:12,661 [INFO] Models loaded successfully.
+2025-07-18 20:36:12,668 [INFO] Test data size: 3000 points.
+2025-07-18 20:36:12,672 [INFO] Normalization statistics loaded from /home/luosc/code/python/RL/saved_models/ppo_reflector/vec_normalize.pkl
+2025-07-18 20:36:12,672 [INFO] Running models on the test set with 100 samples per step...
+2025-07-18 20:37:01,559 [INFO] 
+============================================================
+--- Quantitative Performance Comparison (Full Horizon) ---
+------------------------------------------------------------
+2025-07-18 20:37:01,596 [INFO] | Metric | Predictor Only (Raw) | Reflector (Adjusted) | Improvement |
+2025-07-18 20:37:01,596 [INFO] |--------|----------------------|----------------------|-------------|
+2025-07-18 20:37:01,596 [INFO] | MSE    | 0.00029496           | 0.00029581           |      -0.29% |
+2025-07-18 20:37:01,596 [INFO] ============================================================
+
+2025-07-18 20:37:19,293 [INFO] Full pipeline execution completed.
+2025-07-18 20:42:33,719 [INFO] [utils.py:24] - Logging setup complete. Logs will be saved to /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 20:42:33,722 [INFO] [main.py:68] - Starting full pipeline execution...
+2025-07-18 20:42:33,722 [INFO] [main.py:71] - ===== TASK: Data Generation =====
+2025-07-18 20:42:33,722 [INFO] [data_generator.py:39] - Solving the swing equation differential equation...
+2025-07-18 20:42:33,907 [INFO] [data_generator.py:57] - Data successfully generated and saved to /home/luosc/code/python/RL/data/grid_frequency_data.csv
+2025-07-18 20:42:34,243 [INFO] [data_generator.py:70] - Plot saved to /home/luosc/code/python/RL/data/generated_data_plot.png
+2025-07-18 20:42:34,244 [INFO] [main.py:77] - ===== TASK: Predictor Training =====
+2025-07-18 20:42:34,244 [INFO] [train_predictor.py:63] - --- Stage 1: Training the Predictor (PatchTST with VAE-style Uncertainty) ---
+2025-07-18 20:42:34,254 [INFO] [train_predictor.py:75] - Scaler saved to /home/luosc/code/python/RL/saved_models/patchtst_uncertainty/scaler.joblib
+2025-07-18 20:43:17,686 [INFO] [utils.py:24] - Logging setup complete. Logs will be saved to /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 20:43:17,689 [INFO] [main.py:68] - Starting full pipeline execution...
+2025-07-18 20:43:17,690 [INFO] [main.py:71] - ===== TASK: Data Generation =====
+2025-07-18 20:43:17,690 [INFO] [data_generator.py:39] - Solving the swing equation differential equation...
+2025-07-18 20:43:17,896 [INFO] [data_generator.py:57] - Data successfully generated and saved to /home/luosc/code/python/RL/data/grid_frequency_data.csv
+2025-07-18 20:43:18,224 [INFO] [data_generator.py:70] - Plot saved to /home/luosc/code/python/RL/data/generated_data_plot.png
+2025-07-18 20:43:18,224 [INFO] [main.py:77] - ===== TASK: Predictor Training =====
+2025-07-18 20:43:18,225 [INFO] [train_predictor.py:63] - --- Stage 1: Training the Predictor (PatchTST with VAE-style Uncertainty) ---
+2025-07-18 20:43:18,234 [INFO] [train_predictor.py:75] - Scaler saved to /home/luosc/code/python/RL/saved_models/patchtst_uncertainty/scaler.joblib
+2025-07-18 20:43:19,167 [INFO] [train_predictor.py:89] - Starting predictor training on cuda for 20 epochs...
+2025-07-18 20:43:27,220 [INFO] [train_predictor.py:118] - Epoch 1: Avg Train Loss: -0.404783, Avg Val Loss: -1.172883
+2025-07-18 20:43:27,281 [INFO] [train_predictor.py:124] - Model improved and saved to /home/luosc/code/python/RL/saved_models/patchtst_uncertainty/predictor.pth (Val Loss: -1.172883)
+2025-07-18 20:43:34,773 [INFO] [train_predictor.py:118] - Epoch 2: Avg Train Loss: -1.130503, Avg Val Loss: -1.174828
+2025-07-18 20:43:34,803 [INFO] [train_predictor.py:124] - Model improved and saved to /home/luosc/code/python/RL/saved_models/patchtst_uncertainty/predictor.pth (Val Loss: -1.174828)
+2025-07-18 20:43:42,102 [INFO] [train_predictor.py:118] - Epoch 3: Avg Train Loss: -1.249143, Avg Val Loss: -1.539711
+2025-07-18 20:43:42,131 [INFO] [train_predictor.py:124] - Model improved and saved to /home/luosc/code/python/RL/saved_models/patchtst_uncertainty/predictor.pth (Val Loss: -1.539711)
+2025-07-18 20:43:49,394 [INFO] [train_predictor.py:118] - Epoch 4: Avg Train Loss: -1.413856, Avg Val Loss: -1.228128
+2025-07-18 20:43:56,945 [INFO] [train_predictor.py:118] - Epoch 5: Avg Train Loss: -1.504765, Avg Val Loss: -0.470352
+2025-07-18 20:44:04,381 [INFO] [train_predictor.py:118] - Epoch 6: Avg Train Loss: -1.657123, Avg Val Loss: -1.512971
+2025-07-18 20:44:11,606 [INFO] [train_predictor.py:118] - Epoch 7: Avg Train Loss: -1.674309, Avg Val Loss: -1.330259
+2025-07-18 20:44:18,715 [INFO] [train_predictor.py:118] - Epoch 8: Avg Train Loss: -1.816424, Avg Val Loss: -1.556607
+2025-07-18 20:44:18,745 [INFO] [train_predictor.py:124] - Model improved and saved to /home/luosc/code/python/RL/saved_models/patchtst_uncertainty/predictor.pth (Val Loss: -1.556607)
+2025-07-18 20:44:25,898 [INFO] [train_predictor.py:118] - Epoch 9: Avg Train Loss: -1.912917, Avg Val Loss: -1.791211
+2025-07-18 20:44:25,924 [INFO] [train_predictor.py:124] - Model improved and saved to /home/luosc/code/python/RL/saved_models/patchtst_uncertainty/predictor.pth (Val Loss: -1.791211)
+2025-07-18 20:44:34,117 [INFO] [train_predictor.py:118] - Epoch 10: Avg Train Loss: -1.922168, Avg Val Loss: -1.691005
+2025-07-18 20:44:41,900 [INFO] [train_predictor.py:118] - Epoch 11: Avg Train Loss: -1.990459, Avg Val Loss: -2.384413
+2025-07-18 20:44:41,961 [INFO] [train_predictor.py:124] - Model improved and saved to /home/luosc/code/python/RL/saved_models/patchtst_uncertainty/predictor.pth (Val Loss: -2.384413)
+2025-07-18 20:44:49,560 [INFO] [train_predictor.py:118] - Epoch 12: Avg Train Loss: -1.954256, Avg Val Loss: -1.286236
+2025-07-18 20:44:57,254 [INFO] [train_predictor.py:118] - Epoch 13: Avg Train Loss: -2.019220, Avg Val Loss: -1.315508
+2025-07-18 20:45:04,879 [INFO] [train_predictor.py:118] - Epoch 14: Avg Train Loss: -2.048429, Avg Val Loss: -0.961347
+2025-07-18 20:45:12,216 [INFO] [train_predictor.py:118] - Epoch 15: Avg Train Loss: -2.048436, Avg Val Loss: -1.878585
+2025-07-18 20:45:19,625 [INFO] [train_predictor.py:118] - Epoch 16: Avg Train Loss: -2.116883, Avg Val Loss: -1.671732
+2025-07-18 20:45:26,909 [INFO] [train_predictor.py:118] - Epoch 17: Avg Train Loss: -2.095971, Avg Val Loss: -1.754397
+2025-07-18 20:45:34,322 [INFO] [train_predictor.py:118] - Epoch 18: Avg Train Loss: -2.021281, Avg Val Loss: -1.268659
+2025-07-18 20:45:41,775 [INFO] [train_predictor.py:118] - Epoch 19: Avg Train Loss: -2.109014, Avg Val Loss: -0.500747
+2025-07-18 20:45:49,276 [INFO] [train_predictor.py:118] - Epoch 20: Avg Train Loss: -2.106704, Avg Val Loss: -2.167620
+2025-07-18 20:45:49,284 [INFO] [main.py:83] - ===== TASK: Reflector Training =====
+2025-07-18 20:45:49,285 [INFO] [train_reflector.py:35] - --- Stage 2: Training the Reflector (PPO Agent) with Normalization & Stability Enhancements ---
+2025-07-18 20:45:49,285 [INFO] [train_reflector.py:39] - Loading data, scaler, and pre-trained predictor...
+2025-07-18 20:45:49,406 [INFO] [train_reflector.py:50] - RL agent will be trained on the validation set (3000 points).
+2025-07-18 20:45:49,432 [INFO] [train_reflector.py:56] - Environment wrapped with VecNormalize for state and reward normalization.
+2025-07-18 20:45:49,462 [INFO] [train_reflector.py:80] - Starting PPO training for 100000 timesteps with new stability settings...
+2025-07-18 21:10:43,865 [INFO] [train_reflector.py:91] - PPO Reflector model saved to /home/luosc/code/python/RL/saved_models/ppo_reflector/reflector_model.zip
+2025-07-18 21:10:43,869 [INFO] [train_reflector.py:92] - Normalization statistics saved to /home/luosc/code/python/RL/saved_models/ppo_reflector/vec_normalize.pkl
+2025-07-18 21:10:43,874 [INFO] [main.py:89] - ===== TASK: Inference & Visualization =====
+2025-07-18 21:10:43,874 [INFO] [inference.py:28] - --- Stage 3: Inference & Visualization with Normalization ---
+2025-07-18 21:10:43,874 [INFO] [inference.py:29] - Loading test data, scaler, and trained models...
+2025-07-18 21:10:44,177 [INFO] [inference.py:36] - Models loaded successfully.
+2025-07-18 21:10:44,186 [INFO] [inference.py:47] - Test data size: 3000 points.
+2025-07-18 21:10:44,191 [INFO] [inference.py:53] - Normalization statistics loaded from /home/luosc/code/python/RL/saved_models/ppo_reflector/vec_normalize.pkl
+2025-07-18 21:10:44,192 [INFO] [inference.py:57] - Running models on the test set with 100 samples per step...
+2025-07-18 21:11:33,652 [INFO] [inference.py:114] - 
+================================================================================
+--- Quantitative Performance Comparison (Full Horizon) ---
+--------------------------------------------------------------------------------
+2025-07-18 21:11:33,687 [INFO] [inference.py:124] - | Metric                | Predictor Only (Raw) | Reflector (Adjusted) | Improvement |
+2025-07-18 21:11:33,688 [INFO] [inference.py:127] - |-----------------------|----------------------|----------------------|-------------|
+2025-07-18 21:11:33,688 [INFO] [inference.py:130] - | Mean Squared Error    | 0.00029469           | 0.00024923           |      15.43% |
+2025-07-18 21:11:33,688 [INFO] [inference.py:133] - ================================================================================
+
+2025-07-18 21:16:56,164 [INFO] [main.py:94] - Pipeline execution finished.
+2025-07-18 21:23:00,404 [INFO] [utils.py:23] - Logging setup complete. Logs will be saved to /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 21:23:00,408 [INFO] [main.py:67] - Starting full pipeline execution...
+2025-07-18 21:23:00,408 [INFO] [main.py:70] - ===== TASK: Data Generation =====
+2025-07-18 21:23:00,409 [INFO] [data_generator.py:39] - Solving the swing equation differential equation...
+2025-07-18 21:23:00,602 [INFO] [data_generator.py:57] - Data successfully generated and saved to /home/luosc/code/python/RL/data/grid_frequency_data.csv
+2025-07-18 21:23:00,987 [INFO] [data_generator.py:70] - Plot saved to /home/luosc/code/python/RL/data/generated_data_plot.png
+2025-07-18 21:23:00,988 [INFO] [main.py:76] - ===== TASK: Predictor Training =====
+2025-07-18 21:23:00,988 [INFO] [train_predictor.py:65] - --- Stage 1: Training the Predictor (N-BEATS with VAE-style Uncertainty) ---
+2025-07-18 21:23:01,005 [INFO] [train_predictor.py:77] - Scaler saved to /home/luosc/code/python/RL/saved_models/nbeats_uncertainty/scaler.joblib
+2025-07-18 21:23:05,003 [INFO] [train_predictor.py:91] - Starting predictor training on cuda for 30 epochs...
+2025-07-18 21:23:10,067 [INFO] [train_predictor.py:120] - Epoch 1: Avg Train Loss: 1.017582, Avg Val Loss: 0.287026
+2025-07-18 21:23:10,092 [INFO] [train_predictor.py:126] - Model improved and saved to /home/luosc/code/python/RL/saved_models/nbeats_uncertainty/predictor.pth (Val Loss: 0.287026)
+2025-07-18 21:23:11,939 [INFO] [train_predictor.py:120] - Epoch 2: Avg Train Loss: -0.834561, Avg Val Loss: -2.168257
+2025-07-18 21:23:11,957 [INFO] [train_predictor.py:126] - Model improved and saved to /home/luosc/code/python/RL/saved_models/nbeats_uncertainty/predictor.pth (Val Loss: -2.168257)
+2025-07-18 21:23:13,966 [INFO] [train_predictor.py:120] - Epoch 3: Avg Train Loss: -1.599788, Avg Val Loss: -2.412472
+2025-07-18 21:23:13,985 [INFO] [train_predictor.py:126] - Model improved and saved to /home/luosc/code/python/RL/saved_models/nbeats_uncertainty/predictor.pth (Val Loss: -2.412472)
+2025-07-18 21:23:16,221 [INFO] [train_predictor.py:120] - Epoch 4: Avg Train Loss: -1.878748, Avg Val Loss: -2.535090
+2025-07-18 21:23:16,240 [INFO] [train_predictor.py:126] - Model improved and saved to /home/luosc/code/python/RL/saved_models/nbeats_uncertainty/predictor.pth (Val Loss: -2.535090)
+2025-07-18 21:23:18,235 [INFO] [train_predictor.py:120] - Epoch 5: Avg Train Loss: -2.025825, Avg Val Loss: -2.871758
+2025-07-18 21:23:18,251 [INFO] [train_predictor.py:126] - Model improved and saved to /home/luosc/code/python/RL/saved_models/nbeats_uncertainty/predictor.pth (Val Loss: -2.871758)
+2025-07-18 21:23:20,242 [INFO] [train_predictor.py:120] - Epoch 6: Avg Train Loss: -2.019736, Avg Val Loss: -2.616677
+2025-07-18 21:23:22,716 [INFO] [train_predictor.py:120] - Epoch 7: Avg Train Loss: -2.191706, Avg Val Loss: -2.204485
+2025-07-18 21:23:25,162 [INFO] [train_predictor.py:120] - Epoch 8: Avg Train Loss: -2.159952, Avg Val Loss: -2.750044
+2025-07-18 21:23:27,409 [INFO] [train_predictor.py:120] - Epoch 9: Avg Train Loss: -2.202707, Avg Val Loss: -2.361350
+2025-07-18 21:23:29,440 [INFO] [train_predictor.py:120] - Epoch 10: Avg Train Loss: -2.254977, Avg Val Loss: -3.077239
+2025-07-18 21:23:29,455 [INFO] [train_predictor.py:126] - Model improved and saved to /home/luosc/code/python/RL/saved_models/nbeats_uncertainty/predictor.pth (Val Loss: -3.077239)
+2025-07-18 21:23:31,637 [INFO] [train_predictor.py:120] - Epoch 11: Avg Train Loss: -2.204488, Avg Val Loss: -2.762178
+2025-07-18 21:23:34,024 [INFO] [train_predictor.py:120] - Epoch 12: Avg Train Loss: -2.171082, Avg Val Loss: -2.964105
+2025-07-18 21:23:35,987 [INFO] [train_predictor.py:120] - Epoch 13: Avg Train Loss: -2.235573, Avg Val Loss: -2.386212
+2025-07-18 21:23:38,084 [INFO] [train_predictor.py:120] - Epoch 14: Avg Train Loss: -2.254482, Avg Val Loss: -2.213014
+2025-07-18 21:23:40,074 [INFO] [train_predictor.py:120] - Epoch 15: Avg Train Loss: -2.084467, Avg Val Loss: -3.019285
+2025-07-18 21:23:41,977 [INFO] [train_predictor.py:120] - Epoch 16: Avg Train Loss: -2.381681, Avg Val Loss: -3.087349
+2025-07-18 21:23:41,996 [INFO] [train_predictor.py:126] - Model improved and saved to /home/luosc/code/python/RL/saved_models/nbeats_uncertainty/predictor.pth (Val Loss: -3.087349)
+2025-07-18 21:23:44,138 [INFO] [train_predictor.py:120] - Epoch 17: Avg Train Loss: -2.398454, Avg Val Loss: -2.286694
+2025-07-18 21:23:46,063 [INFO] [train_predictor.py:120] - Epoch 18: Avg Train Loss: -2.242964, Avg Val Loss: -2.710211
+2025-07-18 21:23:48,112 [INFO] [train_predictor.py:120] - Epoch 19: Avg Train Loss: -2.027925, Avg Val Loss: -2.144179
+2025-07-18 21:23:50,034 [INFO] [train_predictor.py:120] - Epoch 20: Avg Train Loss: -2.239808, Avg Val Loss: 0.780678
+2025-07-18 21:23:52,101 [INFO] [train_predictor.py:120] - Epoch 21: Avg Train Loss: -2.257880, Avg Val Loss: -3.159676
+2025-07-18 21:23:52,120 [INFO] [train_predictor.py:126] - Model improved and saved to /home/luosc/code/python/RL/saved_models/nbeats_uncertainty/predictor.pth (Val Loss: -3.159676)
+2025-07-18 21:23:53,975 [INFO] [train_predictor.py:120] - Epoch 22: Avg Train Loss: -1.912711, Avg Val Loss: -2.674473
+2025-07-18 21:23:56,090 [INFO] [train_predictor.py:120] - Epoch 23: Avg Train Loss: -2.137203, Avg Val Loss: -2.602303
+2025-07-18 21:23:58,206 [INFO] [train_predictor.py:120] - Epoch 24: Avg Train Loss: -1.899270, Avg Val Loss: -2.866591
+2025-07-18 21:23:59,975 [INFO] [train_predictor.py:120] - Epoch 25: Avg Train Loss: -2.361948, Avg Val Loss: -3.138440
+2025-07-18 21:24:02,216 [INFO] [train_predictor.py:120] - Epoch 26: Avg Train Loss: -2.466751, Avg Val Loss: -2.194215
+2025-07-18 21:24:04,197 [INFO] [train_predictor.py:120] - Epoch 27: Avg Train Loss: -2.297960, Avg Val Loss: -0.210212
+2025-07-18 21:24:06,221 [INFO] [train_predictor.py:120] - Epoch 28: Avg Train Loss: -1.906827, Avg Val Loss: -2.701095
+2025-07-18 21:24:08,207 [INFO] [train_predictor.py:120] - Epoch 29: Avg Train Loss: -2.215159, Avg Val Loss: -2.645280
+2025-07-18 21:24:10,201 [INFO] [train_predictor.py:120] - Epoch 30: Avg Train Loss: -2.412519, Avg Val Loss: -2.644538
+2025-07-18 21:24:10,204 [INFO] [main.py:82] - ===== TASK: Reflector Training =====
+2025-07-18 21:24:10,204 [INFO] [train_reflector.py:14] - --- Stage 2: Training the Reflector (PPO Agent) with Normalization & Stability Enhancements ---
+2025-07-18 21:24:10,204 [INFO] [train_reflector.py:18] - Loading data, scaler, and pre-trained predictor...
+2025-07-18 21:24:10,281 [INFO] [train_reflector.py:29] - RL agent will be trained on the validation set (3000 points).
+2025-07-18 21:24:10,295 [INFO] [train_reflector.py:35] - Environment wrapped with VecNormalize for state and reward normalization.
+2025-07-18 21:24:10,343 [INFO] [train_reflector.py:55] - Starting PPO training for 150000 timesteps with new stability settings...
+2025-07-18 21:24:10,386 [INFO] [callbacks.py:35] - Metrics logging started. Data will be saved to /home/luosc/code/python/RL/logs/training_metrics.csv
+2025-07-18 21:50:44,410 [INFO] [callbacks.py:49] - Metrics logging finished.
+2025-07-18 21:50:44,949 [INFO] [train_reflector.py:65] - PPO Reflector model saved to /home/luosc/code/python/RL/saved_models/ppo_reflector_nbeats/reflector_model.zip
+2025-07-18 21:50:44,949 [INFO] [train_reflector.py:66] - Normalization statistics saved to /home/luosc/code/python/RL/saved_models/ppo_reflector_nbeats/vec_normalize.pkl
+2025-07-18 21:50:44,955 [INFO] [main.py:88] - ===== TASK: Inference & Visualization =====
+2025-07-18 21:50:44,957 [INFO] [inference.py:16] - --- Stage 3: Inference & Visualization with Normalization ---
+2025-07-18 21:50:44,957 [INFO] [inference.py:17] - Loading test data, scaler, and trained models...
+2025-07-18 21:50:45,429 [INFO] [inference.py:24] - Models loaded successfully.
+2025-07-18 21:50:45,458 [INFO] [inference.py:34] - Test data size: 3000 points.
+2025-07-18 21:50:45,470 [INFO] [inference.py:39] - Normalization statistics loaded from /home/luosc/code/python/RL/saved_models/ppo_reflector_nbeats/vec_normalize.pkl
+2025-07-18 21:50:45,470 [INFO] [inference.py:42] - Running models on the test set with 100 samples per step...
+2025-07-18 21:51:28,929 [INFO] [inference.py:96] - 
+================================================================================
+--- Quantitative Performance Comparison (Full Horizon) ---
+--------------------------------------------------------------------------------
+2025-07-18 21:51:29,002 [INFO] [inference.py:106] - | Metric                | Predictor Only (Raw) | Reflector (Adjusted) | Improvement |
+2025-07-18 21:51:29,002 [INFO] [inference.py:109] - |-----------------------|----------------------|----------------------|-------------|
+2025-07-18 21:51:29,002 [INFO] [inference.py:112] - | Mean Squared Error    | 0.00000002           | 0.00000002           |       1.27% |
+2025-07-18 21:51:29,003 [INFO] [inference.py:115] - ================================================================================
+
+2025-07-18 21:55:47,411 [INFO] [main.py:93] - Pipeline execution finished.
+2025-07-18 22:04:21,399 [INFO] [utils.py:23] - Logging setup complete. Logs will be saved to /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:04:21,404 [INFO] [main.py:65] - Starting full pipeline execution...
+2025-07-18 22:04:21,404 [INFO] [main.py:67] - ===== TASK: Data Generation =====
+2025-07-18 22:04:21,404 [INFO] [data_generator.py:78] - --- Generating complex multivariate grid data ---
+2025-07-18 22:04:21,510 [INFO] [data_generator.py:101] - Solving the coupled swing equations for the 9-bus system...
+2025-07-18 22:04:22,625 [INFO] [data_generator.py:127] - Multivariate grid data successfully generated and saved to /home/luosc/code/python/RL/data/grid_data_multivariate.csv
+2025-07-18 22:04:23,290 [INFO] [data_generator.py:147] - Plot saved to /home/luosc/code/python/RL/data/generated_multivariate_data_plot.png
+2025-07-18 22:04:23,291 [INFO] [main.py:72] - ===== TASK: Predictor Training =====
+2025-07-18 22:04:23,291 [INFO] [train_predictor.py:51] - --- Stage 1: Training the Multivariate Predictor (PatchTST) ---
+2025-07-18 22:04:23,537 [INFO] [train_predictor.py:64] - Scaler for 9 nodes saved to /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 22:04:24,616 [INFO] [train_predictor.py:82] - Starting predictor training on cuda for 25 epochs...
+2025-07-18 22:07:05,103 [INFO] [utils.py:23] - Logging setup complete. Logs will be saved to /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:07:05,108 [INFO] [main.py:65] - Starting full pipeline execution...
+2025-07-18 22:07:05,109 [INFO] [main.py:67] - ===== TASK: Data Generation =====
+2025-07-18 22:07:05,109 [INFO] [data_generator.py:78] - --- Generating complex multivariate grid data ---
+2025-07-18 22:07:05,219 [INFO] [data_generator.py:101] - Solving the coupled swing equations for the 9-bus system...
+2025-07-18 22:07:06,212 [INFO] [data_generator.py:127] - Multivariate grid data successfully generated and saved to /home/luosc/code/python/RL/data/grid_data_multivariate.csv
+2025-07-18 22:07:06,988 [INFO] [data_generator.py:147] - Plot saved to /home/luosc/code/python/RL/data/generated_multivariate_data_plot.png
+2025-07-18 22:07:06,989 [INFO] [main.py:72] - ===== TASK: Predictor Training =====
+2025-07-18 22:07:06,989 [INFO] [train_predictor.py:51] - --- Stage 1: Training the Multivariate Predictor (PatchTST) ---
+2025-07-18 22:07:07,272 [INFO] [train_predictor.py:64] - Scaler for 9 nodes saved to /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 22:07:09,109 [INFO] [train_predictor.py:82] - Starting predictor training on cuda for 25 epochs...
+2025-07-18 22:08:32,832 [INFO] [utils.py:23] - Logging setup complete. Logs will be saved to /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:08:32,840 [INFO] [main.py:65] - Starting full pipeline execution...
+2025-07-18 22:08:32,840 [INFO] [main.py:67] - ===== TASK: Data Generation =====
+2025-07-18 22:08:32,840 [INFO] [data_generator.py:78] - --- Generating complex multivariate grid data ---
+2025-07-18 22:08:32,947 [INFO] [data_generator.py:101] - Solving the coupled swing equations for the 9-bus system...
+2025-07-18 22:08:34,281 [INFO] [data_generator.py:127] - Multivariate grid data successfully generated and saved to /home/luosc/code/python/RL/data/grid_data_multivariate.csv
+2025-07-18 22:08:35,086 [INFO] [data_generator.py:147] - Plot saved to /home/luosc/code/python/RL/data/generated_multivariate_data_plot.png
+2025-07-18 22:08:35,087 [INFO] [main.py:72] - ===== TASK: Predictor Training =====
+2025-07-18 22:08:35,088 [INFO] [train_predictor.py:51] - --- Stage 1: Training the Multivariate Predictor (PatchTST) ---
+2025-07-18 22:08:35,251 [INFO] [train_predictor.py:64] - Scaler for 9 nodes saved to /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 22:08:37,343 [INFO] [train_predictor.py:82] - Starting predictor training on cuda for 25 epochs...
+2025-07-18 22:14:29,741 [INFO] [utils.py:23] - Logging setup complete. Logs will be saved to /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:14:29,746 [INFO] [main.py:65] - Starting full pipeline execution...
+2025-07-18 22:14:29,746 [INFO] [main.py:67] - ===== TASK: Data Generation =====
+2025-07-18 22:14:29,746 [INFO] [data_generator.py:90] - --- Generating complex multivariate grid data ---
+2025-07-18 22:14:29,870 [INFO] [data_generator.py:109] - Solving the coupled swing equations for the 9-bus system...
+2025-07-18 22:14:31,114 [INFO] [data_generator.py:128] - Multivariate grid data successfully generated and saved to /home/luosc/code/python/RL/data/grid_data_multivariate.csv
+2025-07-18 22:14:31,767 [INFO] [data_generator.py:146] - Plot saved to /home/luosc/code/python/RL/data/generated_multivariate_data_plot.png
+2025-07-18 22:14:31,769 [INFO] [main.py:72] - ===== TASK: Predictor Training =====
+2025-07-18 22:14:31,769 [INFO] [train_predictor.py:50] - --- Stage 1: Training the Multivariate Predictor (PatchTST) ---
+2025-07-18 22:14:31,938 [INFO] [train_predictor.py:60] - Scaler for 9 nodes saved to /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 22:14:33,759 [INFO] [train_predictor.py:76] - Starting predictor training on cuda for 25 epochs...
+2025-07-18 22:17:09,643 [INFO] [utils.py:23] - Logging setup complete. Logs will be saved to /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:17:09,646 [INFO] [main.py:65] - Starting full pipeline execution...
+2025-07-18 22:17:09,646 [INFO] [main.py:67] - ===== TASK: Data Generation =====
+2025-07-18 22:17:09,646 [INFO] [data_generator.py:90] - --- Generating complex multivariate grid data ---
+2025-07-18 22:17:09,750 [INFO] [data_generator.py:109] - Solving the coupled swing equations for the 9-bus system...
+2025-07-18 22:17:10,848 [INFO] [data_generator.py:128] - Multivariate grid data successfully generated and saved to /home/luosc/code/python/RL/data/grid_data_multivariate.csv
+2025-07-18 22:17:11,404 [INFO] [data_generator.py:146] - Plot saved to /home/luosc/code/python/RL/data/generated_multivariate_data_plot.png
+2025-07-18 22:17:11,405 [INFO] [main.py:72] - ===== TASK: Predictor Training =====
+2025-07-18 22:17:11,405 [INFO] [train_predictor.py:50] - --- Stage 1: Training the Multivariate Predictor (PatchTST) ---
+2025-07-18 22:17:11,619 [INFO] [train_predictor.py:60] - Scaler for 9 nodes saved to /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 22:17:12,828 [INFO] [train_predictor.py:76] - Starting predictor training on cuda for 25 epochs...
+2025-07-18 22:18:46,951 [INFO] [utils.py:23] - Logging setup complete. Logs will be saved to /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:18:46,978 [INFO] [main.py:65] - Starting full pipeline execution...
+2025-07-18 22:18:46,978 [INFO] [main.py:67] - ===== TASK: Data Generation =====
+2025-07-18 22:18:46,978 [INFO] [data_generator.py:90] - --- Generating complex multivariate grid data ---
+2025-07-18 22:18:47,195 [INFO] [data_generator.py:109] - Solving the coupled swing equations for the 9-bus system...
+2025-07-18 22:18:48,605 [INFO] [data_generator.py:128] - Multivariate grid data successfully generated and saved to /home/luosc/code/python/RL/data/grid_data_multivariate.csv
+2025-07-18 22:18:49,587 [INFO] [data_generator.py:146] - Plot saved to /home/luosc/code/python/RL/data/generated_multivariate_data_plot.png
+2025-07-18 22:18:49,588 [INFO] [main.py:72] - ===== TASK: Predictor Training =====
+2025-07-18 22:18:49,589 [INFO] [train_predictor.py:50] - --- Stage 1: Training the Multivariate Predictor (PatchTST) ---
+2025-07-18 22:18:49,767 [INFO] [train_predictor.py:60] - Scaler for 9 nodes saved to /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 22:18:51,206 [INFO] [train_predictor.py:76] - Starting predictor training on cuda for 25 epochs...
+2025-07-18 22:19:43,468 [INFO] [utils.py:23] - Logging setup complete. Logs will be saved to /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:19:43,472 [INFO] [main.py:65] - Starting full pipeline execution...
+2025-07-18 22:19:43,472 [INFO] [main.py:67] - ===== TASK: Data Generation =====
+2025-07-18 22:19:43,472 [INFO] [data_generator.py:90] - --- Generating complex multivariate grid data ---
+2025-07-18 22:19:43,578 [INFO] [data_generator.py:109] - Solving the coupled swing equations for the 9-bus system...
+2025-07-18 22:19:44,610 [INFO] [data_generator.py:128] - Multivariate grid data successfully generated and saved to /home/luosc/code/python/RL/data/grid_data_multivariate.csv
+2025-07-18 22:19:45,169 [INFO] [data_generator.py:146] - Plot saved to /home/luosc/code/python/RL/data/generated_multivariate_data_plot.png
+2025-07-18 22:19:45,170 [INFO] [main.py:72] - ===== TASK: Predictor Training =====
+2025-07-18 22:19:45,170 [INFO] [train_predictor.py:50] - --- Stage 1: Training the Multivariate Predictor (PatchTST) ---
+2025-07-18 22:19:45,351 [INFO] [train_predictor.py:60] - Scaler for 9 nodes saved to /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 22:19:47,106 [INFO] [train_predictor.py:76] - Starting predictor training on cuda for 25 epochs...
+2025-07-18 22:21:07,410 [INFO] [utils.py:23] - Logging setup complete. Logs will be saved to /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:21:07,413 [INFO] [main.py:70] - Skipping Data Generation.
+2025-07-18 22:21:07,413 [INFO] [main.py:72] - ===== TASK: Predictor Training =====
+2025-07-18 22:21:07,413 [INFO] [train_predictor.py:50] - --- Stage 1: Training the Multivariate Predictor (PatchTST) ---
+2025-07-18 22:21:07,512 [INFO] [train_predictor.py:60] - Scaler for 9 nodes saved to /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 22:21:08,456 [INFO] [train_predictor.py:76] - Starting predictor training on cuda for 25 epochs...
+2025-07-18 22:30:06,822 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:30:06,828 [INFO] [main.py:55] - 开始完整流水线执行...
+2025-07-18 22:30:06,828 [INFO] [main.py:57] - ===== 任务: 数据生成 =====
+2025-07-18 22:30:06,828 [INFO] [data_generator.py:90] - --- 正在生成复杂的多变量电网数据 ---
+2025-07-18 22:30:06,914 [INFO] [data_generator.py:109] - 正在求解9节点系统的耦合摇摆方程...
+2025-07-18 22:30:07,858 [INFO] [data_generator.py:128] - 多变量电网数据已成功生成并保存至 /home/luosc/code/python/RL/data/grid_data_multivariate.csv
+2025-07-18 22:30:08,449 [INFO] [data_generator.py:144] - 数据图已保存至 /home/luosc/code/python/RL/data/generated_multivariate_data_plot.png
+2025-07-18 22:30:08,450 [INFO] [main.py:62] - ===== 任务: 预测器训练 =====
+2025-07-18 22:30:08,450 [INFO] [train_predictor.py:50] - --- 阶段 1: 训练多变量预测器 (PatchTST) ---
+2025-07-18 22:30:08,577 [INFO] [train_predictor.py:60] - 用于 9 个节点的scaler已保存至 /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 22:30:09,591 [INFO] [train_predictor.py:76] - 在 cuda 上开始预测器训练，共 25 个epoch...
+2025-07-18 22:30:40,080 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:30:40,085 [INFO] [main.py:55] - 开始完整流水线执行...
+2025-07-18 22:30:40,085 [INFO] [main.py:57] - ===== 任务: 数据生成 =====
+2025-07-18 22:30:40,085 [INFO] [data_generator.py:90] - --- 正在生成复杂的多变量电网数据 ---
+2025-07-18 22:30:40,167 [INFO] [data_generator.py:109] - 正在求解9节点系统的耦合摇摆方程...
+2025-07-18 22:30:41,163 [INFO] [data_generator.py:128] - 多变量电网数据已成功生成并保存至 /home/luosc/code/python/RL/data/grid_data_multivariate.csv
+2025-07-18 22:30:41,851 [INFO] [data_generator.py:144] - 数据图已保存至 /home/luosc/code/python/RL/data/generated_multivariate_data_plot.png
+2025-07-18 22:30:41,852 [INFO] [main.py:62] - ===== 任务: 预测器训练 =====
+2025-07-18 22:30:41,852 [INFO] [train_predictor.py:50] - --- 阶段 1: 训练多变量预测器 (PatchTST) ---
+2025-07-18 22:30:42,028 [INFO] [train_predictor.py:60] - 用于 9 个节点的scaler已保存至 /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 22:30:43,737 [INFO] [train_predictor.py:76] - 在 cuda 上开始预测器训练，共 25 个epoch...
+2025-07-18 22:31:50,768 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:31:50,771 [INFO] [main.py:55] - 开始完整流水线执行...
+2025-07-18 22:31:50,771 [INFO] [main.py:57] - ===== 任务: 数据生成 =====
+2025-07-18 22:31:50,771 [INFO] [data_generator.py:90] - --- 正在生成复杂的多变量电网数据 ---
+2025-07-18 22:31:50,854 [INFO] [data_generator.py:109] - 正在求解9节点系统的耦合摇摆方程...
+2025-07-18 22:31:52,285 [INFO] [data_generator.py:128] - 多变量电网数据已成功生成并保存至 /home/luosc/code/python/RL/data/grid_data_multivariate.csv
+2025-07-18 22:31:52,727 [INFO] [data_generator.py:144] - 数据图已保存至 /home/luosc/code/python/RL/data/generated_multivariate_data_plot.png
+2025-07-18 22:31:52,727 [INFO] [main.py:62] - ===== 任务: 预测器训练 =====
+2025-07-18 22:31:52,728 [INFO] [train_predictor.py:50] - --- 阶段 1: 训练多变量预测器 (PatchTST) ---
+2025-07-18 22:31:52,838 [INFO] [train_predictor.py:60] - 用于 9 个节点的scaler已保存至 /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 22:31:54,489 [INFO] [train_predictor.py:76] - 在 cuda 上开始预测器训练，共 25 个epoch...
+2025-07-18 22:33:00,800 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:33:00,801 [INFO] [main.py:60] - 跳过数据生成。
+2025-07-18 22:33:00,801 [INFO] [main.py:62] - ===== 任务: 预测器训练 =====
+2025-07-18 22:33:00,801 [INFO] [train_predictor.py:50] - --- 阶段 1: 训练多变量预测器 (PatchTST) ---
+2025-07-18 22:33:00,903 [INFO] [train_predictor.py:60] - 用于 9 个节点的scaler已保存至 /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 22:33:01,869 [INFO] [train_predictor.py:76] - 在 cuda 上开始预测器训练，共 25 个epoch...
+2025-07-18 22:33:44,454 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:33:44,457 [INFO] [main.py:60] - 跳过数据生成。
+2025-07-18 22:33:44,458 [INFO] [main.py:62] - ===== 任务: 预测器训练 =====
+2025-07-18 22:33:44,458 [INFO] [train_predictor.py:50] - --- 阶段 1: 训练多变量预测器 (PatchTST) ---
+2025-07-18 22:33:44,634 [INFO] [train_predictor.py:60] - 用于 9 个节点的scaler已保存至 /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 22:33:45,643 [INFO] [train_predictor.py:76] - 在 cuda 上开始预测器训练，共 25 个epoch...
+2025-07-18 22:34:42,171 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:34:42,172 [INFO] [main.py:60] - 跳过数据生成。
+2025-07-18 22:34:42,173 [INFO] [main.py:62] - ===== 任务: 预测器训练 =====
+2025-07-18 22:34:42,173 [INFO] [train_predictor.py:50] - --- 阶段 1: 训练多变量预测器 (PatchTST) ---
+2025-07-18 22:34:42,268 [INFO] [train_predictor.py:60] - 用于 9 个节点的scaler已保存至 /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 22:34:43,190 [INFO] [train_predictor.py:76] - 在 cuda 上开始预测器训练，共 25 个epoch...
+2025-07-18 22:35:13,724 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:35:13,728 [INFO] [main.py:60] - 跳过数据生成。
+2025-07-18 22:35:13,728 [INFO] [main.py:62] - ===== 任务: 预测器训练 =====
+2025-07-18 22:35:13,728 [INFO] [train_predictor.py:50] - --- 阶段 1: 训练多变量预测器 (PatchTST) ---
+2025-07-18 22:35:13,825 [INFO] [train_predictor.py:60] - 用于 9 个节点的scaler已保存至 /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 22:35:14,719 [INFO] [train_predictor.py:76] - 在 cuda 上开始预测器训练，共 25 个epoch...
+2025-07-18 22:38:02,489 [INFO] [train_predictor.py:103] - Epoch 1: 平均训练损失: 0.684397, 平均验证损失: 0.671535
+2025-07-18 22:38:02,539 [INFO] [train_predictor.py:109] - 模型性能提升并保存至 /home/luosc/code/python/RL/saved_models/patchtst_multivariate/predictor.pth (验证损失: 0.671535)
+2025-07-18 22:40:52,960 [INFO] [train_predictor.py:103] - Epoch 2: 平均训练损失: 0.641440, 平均验证损失: 0.713150
+2025-07-18 22:43:41,029 [INFO] [train_predictor.py:103] - Epoch 3: 平均训练损失: 0.633909, 平均验证损失: 0.637407
+2025-07-18 22:43:41,094 [INFO] [train_predictor.py:109] - 模型性能提升并保存至 /home/luosc/code/python/RL/saved_models/patchtst_multivariate/predictor.pth (验证损失: 0.637407)
+2025-07-18 22:46:27,122 [INFO] [train_predictor.py:103] - Epoch 4: 平均训练损失: 0.621415, 平均验证损失: 0.702034
+2025-07-18 22:49:22,481 [INFO] [train_predictor.py:103] - Epoch 5: 平均训练损失: 0.617861, 平均验证损失: 0.636641
+2025-07-18 22:49:22,529 [INFO] [train_predictor.py:109] - 模型性能提升并保存至 /home/luosc/code/python/RL/saved_models/patchtst_multivariate/predictor.pth (验证损失: 0.636641)
+2025-07-18 22:49:55,336 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:49:55,340 [INFO] [main.py:60] - 跳过数据生成。
+2025-07-18 22:49:55,340 [INFO] [main.py:65] - 跳过预测器训练。
+2025-07-18 22:49:55,340 [INFO] [main.py:67] - ===== 任务: 反思者训练 =====
+2025-07-18 22:49:55,340 [INFO] [train_reflector.py:14] - --- 阶段 2: 在多变量数据上训练反思者 ---
+2025-07-18 22:49:55,341 [INFO] [train_reflector.py:16] - 正在加载数据、scaler和预训练的预测器...
+2025-07-18 22:51:06,085 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:51:06,087 [INFO] [main.py:60] - 跳过数据生成。
+2025-07-18 22:51:06,087 [INFO] [main.py:65] - 跳过预测器训练。
+2025-07-18 22:51:06,087 [INFO] [main.py:67] - ===== 任务: 反思者训练 =====
+2025-07-18 22:51:06,087 [INFO] [train_reflector.py:14] - --- 阶段 2: 在多变量数据上训练反思者 ---
+2025-07-18 22:51:06,088 [INFO] [train_reflector.py:16] - 正在加载数据、scaler和预训练的预测器...
+2025-07-18 22:51:54,848 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 22:51:54,850 [INFO] [main.py:60] - 跳过数据生成。
+2025-07-18 22:51:54,850 [INFO] [main.py:65] - 跳过预测器训练。
+2025-07-18 22:51:54,850 [INFO] [main.py:67] - ===== 任务: 反思者训练 =====
+2025-07-18 22:51:54,850 [INFO] [train_reflector.py:14] - --- 阶段 2: 在多变量数据上训练反思者 ---
+2025-07-18 22:51:54,851 [INFO] [train_reflector.py:16] - 正在加载数据、scaler和预训练的预测器...
+2025-07-18 22:51:56,067 [INFO] [train_reflector.py:30] - RL智能体将在验证集上训练 (7500 个数据点)。
+2025-07-18 22:51:56,082 [INFO] [train_reflector.py:34] - 环境已使用 VecNormalize 进行包装。
+2025-07-18 22:51:56,189 [INFO] [train_reflector.py:52] - 开始 PPO 训练，总步数: 75000...
+2025-07-18 22:51:57,793 [INFO] [callbacks.py:38] - 指标日志记录已启动。数据将保存到 /home/luosc/code/python/RL/logs/training_metrics.csv
+2025-07-18 23:04:44,792 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 23:04:44,796 [INFO] [main.py:60] - 跳过数据生成。
+2025-07-18 23:04:44,797 [INFO] [main.py:65] - 跳过预测器训练。
+2025-07-18 23:04:44,797 [INFO] [main.py:67] - ===== 任务: 反思者训练 =====
+2025-07-18 23:04:44,797 [INFO] [train_reflector.py:14] - --- 阶段 2: 在多变量数据上训练反思者 ---
+2025-07-18 23:04:44,797 [INFO] [train_reflector.py:16] - 正在加载数据、scaler和预训练的预测器...
+2025-07-18 23:04:46,863 [INFO] [train_reflector.py:30] - RL智能体将在验证集上训练 (7500 个数据点)。
+2025-07-18 23:04:46,872 [INFO] [train_reflector.py:34] - 环境已使用 VecNormalize 进行包装。
+2025-07-18 23:04:46,999 [INFO] [train_reflector.py:52] - 开始 PPO 训练，总步数: 75000...
+2025-07-18 23:04:48,638 [INFO] [callbacks.py:38] - 指标日志记录已启动。数据将保存到 /home/luosc/code/python/RL/logs/training_metrics.csv
+2025-07-18 23:07:02,847 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 23:07:02,851 [INFO] [main.py:60] - 跳过数据生成。
+2025-07-18 23:07:02,851 [INFO] [main.py:65] - 跳过预测器训练。
+2025-07-18 23:07:02,851 [INFO] [main.py:67] - ===== 任务: 反思者训练 =====
+2025-07-18 23:07:02,851 [INFO] [train_reflector.py:14] - --- 阶段 2: 在多变量数据上训练反思者 ---
+2025-07-18 23:07:02,851 [INFO] [train_reflector.py:16] - 正在加载数据、scaler和预训练的预测器...
+2025-07-18 23:07:04,578 [INFO] [train_reflector.py:30] - RL智能体将在验证集上训练 (7500 个数据点)。
+2025-07-18 23:07:04,585 [INFO] [train_reflector.py:34] - 环境已使用 VecNormalize 进行包装。
+2025-07-18 23:07:04,642 [INFO] [train_reflector.py:52] - 开始 PPO 训练，总步数: 75000...
+2025-07-18 23:07:05,203 [INFO] [callbacks.py:38] - 指标日志记录已启动。数据将保存到 /home/luosc/code/python/RL/logs/training_metrics.csv
+2025-07-18 23:27:17,735 [INFO] [callbacks.py:52] - 指标日志记录已结束。
+2025-07-18 23:27:17,963 [INFO] [train_reflector.py:60] - PPO 反思者模型已保存至 /home/luosc/code/python/RL/saved_models/ppo_reflector_multivariate/reflector_model.zip
+2025-07-18 23:27:17,963 [INFO] [train_reflector.py:61] - 归一化统计数据已保存至 /home/luosc/code/python/RL/saved_models/ppo_reflector_multivariate/vec_normalize.pkl
+2025-07-18 23:27:17,966 [INFO] [main.py:72] - ===== 任务: 推理与可视化 =====
+2025-07-18 23:27:17,966 [INFO] [inference.py:19] - --- 阶段 3: 在多变量数据上进行推理 ---
+2025-07-18 23:27:17,966 [INFO] [inference.py:20] - 正在加载测试数据、scaler和已训练的模型...
+2025-07-18 23:28:13,302 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 23:28:13,305 [INFO] [main.py:57] - ===== 任务: 数据生成 =====
+2025-07-18 23:28:13,305 [INFO] [data_generator.py:90] - --- 正在生成复杂的多变量电网数据 ---
+2025-07-18 23:28:13,383 [INFO] [data_generator.py:109] - 正在求解9节点系统的耦合摇摆方程...
+2025-07-18 23:28:14,288 [INFO] [data_generator.py:128] - 多变量电网数据已成功生成并保存至 /home/luosc/code/python/RL/data/grid_data_multivariate.csv
+2025-07-18 23:28:14,735 [INFO] [data_generator.py:144] - 数据图已保存至 /home/luosc/code/python/RL/data/generated_multivariate_data_plot.png
+2025-07-18 23:28:14,736 [INFO] [main.py:62] - ===== 任务: 预测器训练 =====
+2025-07-18 23:28:14,736 [INFO] [train_predictor.py:50] - --- 阶段 1: 训练多变量预测器 (PatchTST) ---
+2025-07-18 23:28:14,828 [INFO] [train_predictor.py:60] - 用于 9 个节点的scaler已保存至 /home/luosc/code/python/RL/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-18 23:28:15,825 [INFO] [train_predictor.py:76] - 在 cuda 上开始预测器训练，共 25 个epoch...
+2025-07-18 23:30:38,089 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 23:30:38,090 [INFO] [main.py:51] - 跳过数据生成。
+2025-07-18 23:30:38,090 [INFO] [main.py:56] - 跳过预测器训练。
+2025-07-18 23:30:38,090 [INFO] [main.py:61] - 跳过反思者训练。
+2025-07-18 23:30:38,090 [INFO] [main.py:63] - ===== 任务: 推理与可视化 =====
+2025-07-18 23:30:38,090 [INFO] [inference.py:19] - --- 阶段 3: 在多变量数据上进行推理 ---
+2025-07-18 23:30:38,090 [INFO] [inference.py:20] - 正在加载测试数据、scaler和已训练的模型...
+2025-07-18 23:30:38,513 [INFO] [inference.py:31] - 模型加载成功。
+2025-07-18 23:30:38,514 [INFO] [inference.py:41] - 测试集大小: 7500 个数据点。
+2025-07-18 23:30:38,516 [INFO] [inference.py:47] - 归一化统计数据已从 /home/luosc/code/python/RL/saved_models/ppo_reflector_multivariate/vec_normalize.pkl 加载。
+2025-07-18 23:30:38,516 [INFO] [inference.py:51] - 在测试集上运行模型，每个步骤采样 100 次...
+2025-07-18 23:38:46,970 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 23:38:46,976 [INFO] [main.py:51] - 跳过数据生成。
+2025-07-18 23:38:46,976 [INFO] [main.py:56] - 跳过预测器训练。
+2025-07-18 23:38:46,976 [INFO] [main.py:61] - 跳过反思者训练。
+2025-07-18 23:38:46,976 [INFO] [main.py:63] - ===== 任务: 推理与可视化 =====
+2025-07-18 23:38:46,976 [INFO] [inference.py:19] - --- 阶段 3: 在多变量数据上进行推理 ---
+2025-07-18 23:38:46,976 [INFO] [inference.py:20] - 正在加载测试数据、scaler和已训练的模型...
+2025-07-18 23:38:49,051 [INFO] [inference.py:31] - 模型加载成功。
+2025-07-18 23:38:49,053 [INFO] [inference.py:41] - 测试集大小: 7500 个数据点。
+2025-07-18 23:38:49,057 [INFO] [inference.py:47] - 归一化统计数据已从 /home/luosc/code/python/RL/saved_models/ppo_reflector_multivariate/vec_normalize.pkl 加载。
+2025-07-18 23:38:49,058 [INFO] [inference.py:51] - 在测试集上运行模型，每个步骤采样 100 次...
+2025-07-18 23:43:59,435 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 23:43:59,438 [INFO] [main.py:51] - 跳过数据生成。
+2025-07-18 23:43:59,438 [INFO] [main.py:56] - 跳过预测器训练。
+2025-07-18 23:43:59,438 [INFO] [main.py:61] - 跳过反思者训练。
+2025-07-18 23:43:59,438 [INFO] [main.py:63] - ===== 任务: 推理与可视化 =====
+2025-07-18 23:43:59,438 [INFO] [inference.py:19] - --- 阶段 3: 在多变量数据上进行推理 ---
+2025-07-18 23:43:59,439 [INFO] [inference.py:20] - 正在加载测试数据、scaler和已训练的模型...
+2025-07-18 23:44:00,672 [INFO] [inference.py:31] - 模型加载成功。
+2025-07-18 23:44:00,674 [INFO] [inference.py:41] - 测试集大小: 7500 个数据点。
+2025-07-18 23:44:00,679 [INFO] [inference.py:47] - 归一化统计数据已从 /home/luosc/code/python/RL/saved_models/ppo_reflector_multivariate/vec_normalize.pkl 加载。
+2025-07-18 23:44:00,679 [INFO] [inference.py:51] - 在测试集上运行模型，每个步骤采样 100 次...
+2025-07-18 23:49:15,880 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 23:49:15,884 [INFO] [main.py:51] - 跳过数据生成。
+2025-07-18 23:49:15,884 [INFO] [main.py:56] - 跳过预测器训练。
+2025-07-18 23:49:15,884 [INFO] [main.py:61] - 跳过反思者训练。
+2025-07-18 23:49:15,884 [INFO] [main.py:63] - ===== 任务: 推理与可视化 =====
+2025-07-18 23:49:15,884 [INFO] [inference.py:19] - --- 阶段 3: 在多变量数据上进行推理 ---
+2025-07-18 23:49:15,884 [INFO] [inference.py:20] - 正在加载测试数据、scaler和已训练的模型...
+2025-07-18 23:49:18,142 [INFO] [inference.py:31] - 模型加载成功。
+2025-07-18 23:51:21,017 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/luosc/code/python/RL/logs/runtime.log
+2025-07-18 23:51:21,018 [INFO] [main.py:51] - 跳过数据生成。
+2025-07-18 23:51:21,018 [INFO] [main.py:56] - 跳过预测器训练。
+2025-07-18 23:51:21,018 [INFO] [main.py:61] - 跳过反思者训练。
+2025-07-18 23:51:21,018 [INFO] [main.py:63] - ===== 任务: 推理与可视化 =====
+2025-07-18 23:51:21,018 [INFO] [inference.py:19] - --- 阶段 3: 在多变量数据上进行推理 ---
+2025-07-18 23:51:21,018 [INFO] [inference.py:20] - 正在加载测试数据、scaler和已训练的模型...
+2025-07-18 23:51:22,348 [INFO] [inference.py:31] - 模型加载成功。
+2025-07-18 23:51:22,355 [INFO] [inference.py:43] - 测试集大小: 3750 个数据点。
+2025-07-18 23:51:22,365 [INFO] [inference.py:49] - 归一化统计数据已从 /home/luosc/code/python/RL/saved_models/ppo_reflector_multivariate/vec_normalize.pkl 加载。
+2025-07-18 23:51:22,365 [INFO] [inference.py:53] - 在测试集上运行模型，每个步骤采样 100 次...
+2025-07-18 23:52:44,128 [INFO] [inference.py:124] - 
+================================================================================
+--- 定量性能比较 (全时域) ---
+--------------------------------------------------------------------------------
+2025-07-18 23:52:44,204 [INFO] [inference.py:129] - | 指标                  | 仅预测器 (原始)      | 反思者 (调整后)      | 提升        |
+2025-07-18 23:52:44,204 [INFO] [inference.py:132] - |-----------------------|----------------------|----------------------|-------------|
+2025-07-18 23:52:44,204 [INFO] [inference.py:135] - | 均方误差 (MSE)        | 0.00010647           | 0.00143502           |   -1247.85% |
+2025-07-18 23:52:44,204 [INFO] [inference.py:138] - ================================================================================
+
+2025-07-19 00:42:38,783 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 00:42:38,784 [INFO] [main.py:46] - 开始完整流水线执行...
+2025-07-19 00:42:38,784 [INFO] [main.py:48] - ===== 任务: 数据生成 =====
+2025-07-19 00:42:38,784 [INFO] [data_generator.py:90] - --- 正在生成复杂的多变量电网数据 ---
+2025-07-19 00:42:38,917 [INFO] [data_generator.py:109] - 正在求解9节点系统的耦合摇摆方程...
+2025-07-19 00:42:40,603 [INFO] [data_generator.py:128] - 多变量电网数据已成功生成并保存至 /home/terigen/luosc/grid_-rl/data/grid_data_multivariate.csv
+2025-07-19 00:42:41,046 [INFO] [data_generator.py:144] - 数据图已保存至 /home/terigen/luosc/grid_-rl/data/generated_multivariate_data_plot.png
+2025-07-19 00:42:41,046 [INFO] [main.py:53] - ===== 任务: 预测器训练 =====
+2025-07-19 00:42:41,046 [INFO] [train_predictor.py:50] - --- 阶段 1: 训练多变量预测器 (PatchTST) ---
+2025-07-19 00:42:41,148 [INFO] [train_predictor.py:60] - 用于 9 个节点的scaler已保存至 /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-19 00:42:42,278 [INFO] [train_predictor.py:76] - 在 cuda 上开始预测器训练，共 25 个epoch...
+2025-07-19 00:43:41,101 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 00:43:41,103 [INFO] [main.py:46] - 开始完整流水线执行...
+2025-07-19 00:43:41,103 [INFO] [main.py:48] - ===== 任务: 数据生成 =====
+2025-07-19 00:43:41,103 [INFO] [data_generator.py:90] - --- 正在生成复杂的多变量电网数据 ---
+2025-07-19 00:43:41,226 [INFO] [data_generator.py:109] - 正在求解9节点系统的耦合摇摆方程...
+2025-07-19 00:43:42,498 [INFO] [data_generator.py:128] - 多变量电网数据已成功生成并保存至 /home/terigen/luosc/grid_-rl/data/grid_data_multivariate.csv
+2025-07-19 00:43:42,947 [INFO] [data_generator.py:144] - 数据图已保存至 /home/terigen/luosc/grid_-rl/data/generated_multivariate_data_plot.png
+2025-07-19 00:43:42,947 [INFO] [main.py:53] - ===== 任务: 预测器训练 =====
+2025-07-19 00:43:42,947 [INFO] [train_predictor.py:50] - --- 阶段 1: 训练多变量预测器 (PatchTST) ---
+2025-07-19 00:43:43,058 [INFO] [train_predictor.py:60] - 用于 9 个节点的scaler已保存至 /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-19 00:43:44,150 [INFO] [train_predictor.py:76] - 在 cuda 上开始预测器训练，共 25 个epoch...
+2025-07-19 00:44:49,834 [INFO] [train_predictor.py:103] - Epoch 1: 平均训练损失: 0.758046, 平均验证损失: 0.842927
+2025-07-19 00:44:49,850 [INFO] [train_predictor.py:109] - 模型性能提升并保存至 /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (验证损失: 0.842927)
+2025-07-19 00:45:57,468 [INFO] [train_predictor.py:103] - Epoch 2: 平均训练损失: 0.722547, 平均验证损失: 0.926246
+2025-07-19 00:47:04,041 [INFO] [train_predictor.py:103] - Epoch 3: 平均训练损失: 0.711555, 平均验证损失: 1.004647
+2025-07-19 00:48:11,162 [INFO] [train_predictor.py:103] - Epoch 4: 平均训练损失: 0.704234, 平均验证损失: 1.219286
+2025-07-19 00:49:21,158 [INFO] [train_predictor.py:103] - Epoch 5: 平均训练损失: 0.699828, 平均验证损失: 0.968758
+2025-07-19 00:50:28,466 [INFO] [train_predictor.py:103] - Epoch 6: 平均训练损失: 0.694785, 平均验证损失: 1.424835
+2025-07-19 00:51:38,956 [INFO] [train_predictor.py:103] - Epoch 7: 平均训练损失: 0.691164, 平均验证损失: 1.329038
+2025-07-19 00:52:46,905 [INFO] [train_predictor.py:103] - Epoch 8: 平均训练损失: 0.685744, 平均验证损失: 1.511725
+2025-07-19 00:53:56,676 [INFO] [train_predictor.py:103] - Epoch 9: 平均训练损失: 0.686997, 平均验证损失: 1.485803
+2025-07-19 00:55:07,823 [INFO] [train_predictor.py:103] - Epoch 10: 平均训练损失: 0.684594, 平均验证损失: 2.491868
+2025-07-19 00:56:18,589 [INFO] [train_predictor.py:103] - Epoch 11: 平均训练损失: 0.681901, 平均验证损失: 1.838556
+2025-07-19 00:57:38,275 [INFO] [train_predictor.py:103] - Epoch 12: 平均训练损失: 0.679199, 平均验证损失: 1.692903
+2025-07-19 00:58:49,473 [INFO] [train_predictor.py:103] - Epoch 13: 平均训练损失: 0.681592, 平均验证损失: 2.574796
+2025-07-19 00:59:59,576 [INFO] [train_predictor.py:103] - Epoch 14: 平均训练损失: 0.672320, 平均验证损失: 3.142106
+2025-07-19 01:02:33,219 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 01:02:33,220 [INFO] [main.py:51] - 跳过数据生成。
+2025-07-19 01:02:33,220 [INFO] [main.py:53] - ===== 任务: 预测器训练 =====
+2025-07-19 01:02:33,220 [INFO] [train_predictor.py:49] - --- 阶段 1: 训练多变量预测器 (PatchTST) ---
+2025-07-19 01:02:33,324 [INFO] [train_predictor.py:59] - 用于 9 个节点的scaler已保存至 /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-19 01:02:34,312 [INFO] [train_predictor.py:81] - 在 cuda 上开始预测器训练，共 25 个epoch...
+2025-07-19 01:03:46,400 [INFO] [train_predictor.py:110] - Epoch 1: 平均训练损失: 0.788407, 平均验证损失: 0.812602
+2025-07-19 01:03:46,415 [INFO] [train_predictor.py:117] - 模型性能提升并保存至 /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (验证损失: 0.812602)
+2025-07-19 01:04:59,654 [INFO] [train_predictor.py:110] - Epoch 2: 平均训练损失: 0.740225, 平均验证损失: 0.836982
+2025-07-19 01:04:59,655 [INFO] [train_predictor.py:123] - 验证损失未改善，早停计数: 1/5
+2025-07-19 01:06:13,768 [INFO] [train_predictor.py:110] - Epoch 3: 平均训练损失: 0.726877, 平均验证损失: 0.883949
+2025-07-19 01:06:13,771 [INFO] [train_predictor.py:123] - 验证损失未改善，早停计数: 2/5
+2025-07-19 01:07:27,383 [INFO] [train_predictor.py:110] - Epoch 4: 平均训练损失: 0.713956, 平均验证损失: 0.876246
+2025-07-19 01:07:27,383 [INFO] [train_predictor.py:123] - 验证损失未改善，早停计数: 3/5
+2025-07-19 01:08:40,791 [INFO] [train_predictor.py:110] - Epoch 5: 平均训练损失: 0.705567, 平均验证损失: 0.872936
+2025-07-19 01:08:40,794 [INFO] [train_predictor.py:123] - 验证损失未改善，早停计数: 4/5
+2025-07-19 01:09:55,584 [INFO] [train_predictor.py:110] - Epoch 6: 平均训练损失: 0.699808, 平均验证损失: 1.150497
+2025-07-19 01:09:55,584 [INFO] [train_predictor.py:123] - 验证损失未改善，早停计数: 5/5
+2025-07-19 01:09:55,584 [INFO] [train_predictor.py:125] - 早停触发，训练结束。
+2025-07-19 01:09:55,586 [INFO] [main.py:58] - ===== 任务: 反思者训练 =====
+2025-07-19 01:09:55,586 [INFO] [train_reflector.py:14] - --- 阶段 2: 在多变量数据上训练反思者 ---
+2025-07-19 01:09:55,586 [INFO] [train_reflector.py:16] - 正在加载数据、scaler和预训练的预测器...
+2025-07-19 01:09:55,714 [INFO] [train_reflector.py:30] - RL智能体将在验证集上训练 (7500 个数据点)。
+2025-07-19 01:09:55,719 [INFO] [train_reflector.py:34] - 环境已使用 VecNormalize 进行包装。
+2025-07-19 01:09:55,746 [INFO] [train_reflector.py:52] - 开始 PPO 训练，总步数: 75000...
+2025-07-19 01:09:55,763 [INFO] [callbacks.py:38] - 指标日志记录已启动。数据将保存到 /home/terigen/luosc/grid_-rl/logs/training_metrics.csv
+2025-07-19 01:26:31,451 [INFO] [callbacks.py:52] - 指标日志记录已结束。
+2025-07-19 01:26:31,564 [INFO] [train_reflector.py:60] - PPO 反思者模型已保存至 /home/terigen/luosc/grid_-rl/saved_models/ppo_reflector_multivariate/reflector_model.zip
+2025-07-19 01:26:31,564 [INFO] [train_reflector.py:61] - 归一化统计数据已保存至 /home/terigen/luosc/grid_-rl/saved_models/ppo_reflector_multivariate/vec_normalize.pkl
+2025-07-19 01:26:31,564 [INFO] [main.py:66] - 跳过推理。
+2025-07-19 01:26:31,564 [INFO] [main.py:67] - 流水线执行完毕。
+2025-07-19 01:30:57,687 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 01:30:57,705 [INFO] [main.py:51] - 跳过数据生成。
+2025-07-19 01:30:57,705 [INFO] [main.py:56] - 跳过预测器训练。
+2025-07-19 01:30:57,705 [INFO] [main.py:61] - 跳过反思者训练。
+2025-07-19 01:30:57,705 [INFO] [main.py:63] - ===== 任务: 推理与可视化 =====
+2025-07-19 01:30:57,705 [INFO] [inference.py:17] - --- 阶段 3: 在多变量数据上进行推理 ---
+2025-07-19 01:30:57,706 [INFO] [inference.py:18] - 正在加载测试数据、scaler和已训练的模型...
+2025-07-19 01:31:05,692 [INFO] [inference.py:29] - 模型加载成功。
+2025-07-19 01:31:05,694 [INFO] [inference.py:41] - 测试集大小: 7500 个数据点。
+2025-07-19 01:31:05,721 [INFO] [inference.py:47] - 归一化统计数据已从 /home/terigen/luosc/grid_-rl/saved_models/ppo_reflector_multivariate/vec_normalize.pkl 加载。
+2025-07-19 01:31:05,721 [INFO] [inference.py:51] - 在测试集上运行模型，每个步骤采样 100 次...
+2025-07-19 01:33:08,668 [INFO] [inference.py:123] - 
+================================================================================
+--- 定量性能比较 (全时域) ---
+--------------------------------------------------------------------------------
+2025-07-19 01:33:08,681 [INFO] [inference.py:128] - | 指标                  | 仅预测器 (原始)      | 反思者 (调整后)      | 提升        |
+2025-07-19 01:33:08,681 [INFO] [inference.py:131] - |-----------------------|----------------------|----------------------|-------------|
+2025-07-19 01:33:08,681 [INFO] [inference.py:134] - | 均方误差 (MSE)        | 0.00007808           | 0.00057250           |    -633.18% |
+2025-07-19 01:33:08,681 [INFO] [inference.py:137] - ================================================================================
+
+2025-07-19 01:33:10,463 [INFO] [main.py:67] - 流水线执行完毕。
+2025-07-19 01:34:08,502 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 01:34:08,503 [INFO] [main.py:51] - 跳过数据生成。
+2025-07-19 01:34:08,503 [INFO] [main.py:56] - 跳过预测器训练。
+2025-07-19 01:34:08,503 [INFO] [main.py:58] - ===== 任务: 反思者训练 =====
+2025-07-19 01:34:08,503 [INFO] [train_reflector.py:14] - --- 阶段 2: 在多变量数据上训练反思者 ---
+2025-07-19 01:34:08,503 [INFO] [train_reflector.py:16] - 正在加载数据、scaler和预训练的预测器...
+2025-07-19 01:34:09,269 [INFO] [train_reflector.py:30] - RL智能体将在验证集上训练 (7500 个数据点)。
+2025-07-19 01:34:09,276 [INFO] [train_reflector.py:34] - 环境已使用 VecNormalize 进行包装。
+2025-07-19 01:34:09,734 [INFO] [train_reflector.py:52] - 开始 PPO 训练，总步数: 100000...
+2025-07-19 01:34:09,993 [INFO] [callbacks.py:38] - 指标日志记录已启动。数据将保存到 /home/terigen/luosc/grid_-rl/logs/training_metrics.csv
+2025-07-19 01:42:49,817 [INFO] [utils.py:26] - 日志功能设置完毕。日志将保存到 /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 01:42:49,823 [INFO] [main.py:51] - 跳过数据生成。
+2025-07-19 01:42:49,823 [INFO] [main.py:56] - 跳过预测器训练。
+2025-07-19 01:42:49,823 [INFO] [main.py:58] - ===== 任务: 反思者训练 =====
+2025-07-19 01:42:49,823 [INFO] [train_reflector.py:14] - --- 阶段 2: 在多变量数据上训练反思者 ---
+2025-07-19 01:42:49,823 [INFO] [train_reflector.py:16] - 正在加载数据、scaler和预训练的预测器...
+2025-07-19 01:42:50,508 [INFO] [train_reflector.py:30] - RL智能体将在验证集上训练 (7500 个数据点)。
+2025-07-19 01:42:50,515 [INFO] [train_reflector.py:34] - 环境已使用 VecNormalize 进行包装。
+2025-07-19 01:42:51,075 [INFO] [train_reflector.py:52] - 开始 PPO 训练，总步数: 100000...
+2025-07-19 01:42:51,309 [INFO] [callbacks.py:38] - 指标日志记录已启动。数据将保存到 /home/terigen/luosc/grid_-rl/logs/training_metrics.csv
+2025-07-19 02:03:57,067 [INFO] [callbacks.py:52] - 指标日志记录已结束。
+2025-07-19 02:03:57,278 [INFO] [train_reflector.py:60] - PPO 反思者模型已保存至 /home/terigen/luosc/grid_-rl/saved_models/ppo_reflector_multivariate/reflector_model.zip
+2025-07-19 02:03:57,278 [INFO] [train_reflector.py:61] - 归一化统计数据已保存至 /home/terigen/luosc/grid_-rl/saved_models/ppo_reflector_multivariate/vec_normalize.pkl
+2025-07-19 02:03:57,279 [INFO] [main.py:66] - 跳过推理。
+2025-07-19 02:03:57,279 [INFO] [main.py:67] - 流水线执行完毕。
+2025-07-19 02:06:03,746 [INFO] [utils.py:27] - Logging configured. Log will be saved to /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 02:06:03,756 [INFO] [main.py:64] - Skipping data generation.
+2025-07-19 02:06:03,756 [INFO] [main.py:70] - Skipping predictor training.
+2025-07-19 02:06:03,756 [INFO] [main.py:76] - Skipping reflector training.
+2025-07-19 02:06:03,756 [INFO] [main.py:79] - ===== TASK: Inference & Visualization =====
+2025-07-19 02:06:03,756 [INFO] [inference.py:18] - --- Phase 3: Running Inference on Multivariate Data ---
+2025-07-19 02:06:03,756 [INFO] [inference.py:19] - Loading test data, scaler, and trained models...
+2025-07-19 02:07:17,928 [INFO] [utils.py:27] - Logging configured. Log will be saved to /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 02:07:17,931 [INFO] [main.py:64] - Skipping data generation.
+2025-07-19 02:07:17,932 [INFO] [main.py:70] - Skipping predictor training.
+2025-07-19 02:07:17,932 [INFO] [main.py:76] - Skipping reflector training.
+2025-07-19 02:07:17,932 [INFO] [main.py:79] - ===== TASK: Inference & Visualization =====
+2025-07-19 02:07:17,932 [INFO] [inference.py:18] - --- Phase 3: Running Inference on Multivariate Data ---
+2025-07-19 02:07:17,932 [INFO] [inference.py:19] - Loading test data, scaler, and trained models...
+2025-07-19 02:07:33,208 [INFO] [utils.py:27] - Logging configured. Log will be saved to /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 02:07:33,209 [INFO] [main.py:58] - Starting full pipeline execution...
+2025-07-19 02:07:33,209 [INFO] [main.py:61] - ===== TASK: Data Generation =====
+2025-07-19 02:07:33,209 [INFO] [data_generator.py:67] - --- Generating complex multivariate grid data ---
+2025-07-19 02:07:33,401 [INFO] [data_generator.py:89] - Solving coupled swing equations for the 9-bus system...
+2025-07-19 02:07:34,880 [INFO] [data_generator.py:112] - Multivariate grid data generated and saved to /home/terigen/luosc/grid_-rl/data/grid_data_multivariate.csv
+2025-07-19 02:07:35,640 [INFO] [data_generator.py:131] - Data plot saved to /home/terigen/luosc/grid_-rl/data/generated_multivariate_data_plot.png
+2025-07-19 02:07:35,641 [INFO] [main.py:67] - ===== TASK: Predictor Training =====
+2025-07-19 02:07:35,641 [INFO] [train_predictor.py:70] - --- Phase 1: Training Multivariate Predictor (PatchTST) ---
+2025-07-19 02:07:35,749 [INFO] [train_predictor.py:84] - Scaler for 9 nodes saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-19 02:07:42,138 [INFO] [train_predictor.py:107] - Starting predictor training on cuda for 50 epochs...
+2025-07-19 02:08:19,715 [INFO] [utils.py:27] - Logging configured. Log will be saved to /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 02:08:19,719 [INFO] [main.py:58] - Starting full pipeline execution...
+2025-07-19 02:08:19,719 [INFO] [main.py:61] - ===== TASK: Data Generation =====
+2025-07-19 02:08:19,719 [INFO] [data_generator.py:67] - --- Generating complex multivariate grid data ---
+2025-07-19 02:08:19,848 [INFO] [data_generator.py:89] - Solving coupled swing equations for the 9-bus system...
+2025-07-19 02:08:21,143 [INFO] [data_generator.py:112] - Multivariate grid data generated and saved to /home/terigen/luosc/grid_-rl/data/grid_data_multivariate.csv
+2025-07-19 02:08:21,695 [INFO] [data_generator.py:131] - Data plot saved to /home/terigen/luosc/grid_-rl/data/generated_multivariate_data_plot.png
+2025-07-19 02:08:21,695 [INFO] [main.py:67] - ===== TASK: Predictor Training =====
+2025-07-19 02:08:21,696 [INFO] [train_predictor.py:70] - --- Phase 1: Training Multivariate Predictor (PatchTST) ---
+2025-07-19 02:08:21,800 [INFO] [train_predictor.py:84] - Scaler for 9 nodes saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-19 02:08:22,782 [INFO] [train_predictor.py:107] - Starting predictor training on cuda for 50 epochs...
+2025-07-19 02:09:23,632 [INFO] [train_predictor.py:146] - Epoch 1: Avg Train Loss: 0.671043, Avg Validation Loss: 0.694897
+2025-07-19 02:09:23,650 [INFO] [train_predictor.py:154] - Model improved and saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (Validation Loss: 0.694897)
+2025-07-19 02:10:29,982 [INFO] [train_predictor.py:146] - Epoch 2: Avg Train Loss: 0.592402, Avg Validation Loss: 0.760909
+2025-07-19 02:10:29,982 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 1/10
+2025-07-19 02:11:35,668 [INFO] [train_predictor.py:146] - Epoch 3: Avg Train Loss: 0.554781, Avg Validation Loss: 0.681713
+2025-07-19 02:11:35,684 [INFO] [train_predictor.py:154] - Model improved and saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (Validation Loss: 0.681713)
+2025-07-19 02:12:41,599 [INFO] [train_predictor.py:146] - Epoch 4: Avg Train Loss: 0.542031, Avg Validation Loss: 0.626322
+2025-07-19 02:12:41,613 [INFO] [train_predictor.py:154] - Model improved and saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (Validation Loss: 0.626322)
+2025-07-19 02:13:38,454 [INFO] [train_predictor.py:146] - Epoch 5: Avg Train Loss: 0.527865, Avg Validation Loss: 1.581099
+2025-07-19 02:13:38,454 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 1/10
+2025-07-19 02:14:45,707 [INFO] [train_predictor.py:146] - Epoch 6: Avg Train Loss: 0.521880, Avg Validation Loss: 0.485531
+2025-07-19 02:14:45,722 [INFO] [train_predictor.py:154] - Model improved and saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (Validation Loss: 0.485531)
+2025-07-19 02:15:54,177 [INFO] [train_predictor.py:146] - Epoch 7: Avg Train Loss: 0.513878, Avg Validation Loss: 0.556142
+2025-07-19 02:15:54,182 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 1/10
+2025-07-19 02:16:56,138 [INFO] [train_predictor.py:146] - Epoch 8: Avg Train Loss: 0.506241, Avg Validation Loss: 0.496842
+2025-07-19 02:16:56,138 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 2/10
+2025-07-19 02:17:53,574 [INFO] [train_predictor.py:146] - Epoch 9: Avg Train Loss: 0.503012, Avg Validation Loss: 3.008601
+2025-07-19 02:17:53,574 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 3/10
+2025-07-19 02:19:01,300 [INFO] [train_predictor.py:146] - Epoch 10: Avg Train Loss: 0.494804, Avg Validation Loss: 0.495139
+2025-07-19 02:19:01,300 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 4/10
+2025-07-19 02:20:09,338 [INFO] [train_predictor.py:146] - Epoch 11: Avg Train Loss: 0.490871, Avg Validation Loss: 0.559081
+2025-07-19 02:20:09,338 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 5/10
+2025-07-19 02:21:12,203 [INFO] [train_predictor.py:146] - Epoch 12: Avg Train Loss: 0.486202, Avg Validation Loss: 0.743294
+2025-07-19 02:21:12,203 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 6/10
+2025-07-19 02:22:09,528 [INFO] [train_predictor.py:146] - Epoch 13: Avg Train Loss: 0.484949, Avg Validation Loss: 1.350652
+2025-07-19 02:22:09,528 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 7/10
+2025-07-19 02:23:15,076 [INFO] [train_predictor.py:146] - Epoch 14: Avg Train Loss: 0.478857, Avg Validation Loss: 3.454346
+2025-07-19 02:23:15,078 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 8/10
+2025-07-19 02:24:28,168 [INFO] [train_predictor.py:146] - Epoch 15: Avg Train Loss: 0.477208, Avg Validation Loss: 0.453993
+2025-07-19 02:24:28,184 [INFO] [train_predictor.py:154] - Model improved and saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (Validation Loss: 0.453993)
+2025-07-19 02:25:34,497 [INFO] [train_predictor.py:146] - Epoch 16: Avg Train Loss: 0.473702, Avg Validation Loss: 4.725449
+2025-07-19 02:25:34,497 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 1/10
+2025-07-19 02:26:35,257 [INFO] [train_predictor.py:146] - Epoch 17: Avg Train Loss: 0.464540, Avg Validation Loss: 0.512693
+2025-07-19 02:26:35,257 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 2/10
+2025-07-19 02:27:44,124 [INFO] [train_predictor.py:146] - Epoch 18: Avg Train Loss: 0.458260, Avg Validation Loss: 2.361892
+2025-07-19 02:27:44,128 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 3/10
+2025-07-19 02:28:53,191 [INFO] [train_predictor.py:146] - Epoch 19: Avg Train Loss: 0.460064, Avg Validation Loss: 0.532625
+2025-07-19 02:28:53,195 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 4/10
+2025-07-19 02:29:55,156 [INFO] [train_predictor.py:146] - Epoch 20: Avg Train Loss: 0.461652, Avg Validation Loss: 0.536212
+2025-07-19 02:29:55,156 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 5/10
+2025-07-19 02:30:59,645 [INFO] [train_predictor.py:146] - Epoch 21: Avg Train Loss: 0.451132, Avg Validation Loss: 1.109629
+2025-07-19 02:30:59,645 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 6/10
+2025-07-19 02:32:12,220 [INFO] [train_predictor.py:146] - Epoch 22: Avg Train Loss: 0.448727, Avg Validation Loss: 6.552538
+2025-07-19 02:32:12,223 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 7/10
+2025-07-19 02:33:17,933 [INFO] [train_predictor.py:146] - Epoch 23: Avg Train Loss: 0.449821, Avg Validation Loss: 0.621679
+2025-07-19 02:33:17,933 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 8/10
+2025-07-19 02:34:17,521 [INFO] [train_predictor.py:146] - Epoch 24: Avg Train Loss: 0.443554, Avg Validation Loss: 0.441075
+2025-07-19 02:34:17,535 [INFO] [train_predictor.py:154] - Model improved and saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (Validation Loss: 0.441075)
+2025-07-19 02:35:23,642 [INFO] [train_predictor.py:146] - Epoch 25: Avg Train Loss: 0.444321, Avg Validation Loss: 3.652481
+2025-07-19 02:35:23,642 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 1/10
+2025-07-19 02:36:26,491 [INFO] [train_predictor.py:146] - Epoch 26: Avg Train Loss: 0.437358, Avg Validation Loss: 4.126765
+2025-07-19 02:36:26,491 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 2/10
+2025-07-19 02:37:30,690 [INFO] [train_predictor.py:146] - Epoch 27: Avg Train Loss: 0.441173, Avg Validation Loss: 0.537614
+2025-07-19 02:37:30,691 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 3/10
+2025-07-19 02:38:24,948 [INFO] [train_predictor.py:146] - Epoch 28: Avg Train Loss: 0.429150, Avg Validation Loss: 0.643460
+2025-07-19 02:38:24,948 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 4/10
+2025-07-19 02:39:28,899 [INFO] [train_predictor.py:146] - Epoch 29: Avg Train Loss: 0.431511, Avg Validation Loss: 0.575427
+2025-07-19 02:39:28,899 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 5/10
+2025-07-19 02:40:38,637 [INFO] [train_predictor.py:146] - Epoch 30: Avg Train Loss: 0.434015, Avg Validation Loss: 1.220622
+2025-07-19 02:40:38,637 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 6/10
+2025-07-19 02:41:51,135 [INFO] [train_predictor.py:146] - Epoch 31: Avg Train Loss: 0.429701, Avg Validation Loss: 0.619390
+2025-07-19 02:41:51,135 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 7/10
+2025-07-19 02:43:01,601 [INFO] [train_predictor.py:146] - Epoch 32: Avg Train Loss: 0.427111, Avg Validation Loss: 1.004451
+2025-07-19 02:43:01,601 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 8/10
+2025-07-19 02:44:11,128 [INFO] [train_predictor.py:146] - Epoch 33: Avg Train Loss: 0.428718, Avg Validation Loss: 0.578984
+2025-07-19 02:44:11,128 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 9/10
+2025-07-19 02:45:18,367 [INFO] [train_predictor.py:146] - Epoch 34: Avg Train Loss: 0.420696, Avg Validation Loss: 0.476929
+2025-07-19 02:45:18,367 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 10/10
+2025-07-19 02:45:18,367 [INFO] [train_predictor.py:166] - Early stopping triggered. Ending training.
+2025-07-19 02:45:18,370 [INFO] [main.py:73] - ===== TASK: Reflector Training =====
+2025-07-19 02:45:18,370 [INFO] [train_reflector.py:16] - --- Phase 2: Training Reflector on Multivariate Data ---
+2025-07-19 02:45:18,370 [INFO] [train_reflector.py:19] - Loading data, scaler, and the pre-trained predictor...
+2025-07-19 06:11:28,416 [INFO] [utils.py:27] - Logging configured. Log will be saved to /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 06:11:28,878 [INFO] [main.py:58] - Starting full pipeline execution...
+2025-07-19 06:11:28,878 [INFO] [main.py:61] - ===== TASK: Data Generation =====
+2025-07-19 06:11:28,878 [INFO] [data_generator.py:67] - --- Generating complex multivariate grid data ---
+2025-07-19 06:11:29,060 [INFO] [data_generator.py:89] - Solving coupled swing equations for the 9-bus system...
+2025-07-19 06:11:30,886 [INFO] [data_generator.py:112] - Multivariate grid data generated and saved to /home/terigen/luosc/grid_-rl/data/grid_data_multivariate.csv
+2025-07-19 06:11:31,629 [INFO] [data_generator.py:131] - Data plot saved to /home/terigen/luosc/grid_-rl/data/generated_multivariate_data_plot.png
+2025-07-19 06:11:31,629 [INFO] [main.py:67] - ===== TASK: Predictor Training =====
+2025-07-19 06:11:31,629 [INFO] [train_predictor.py:70] - --- Phase 1: Training Multivariate Predictor (PatchTST) ---
+2025-07-19 06:11:31,898 [INFO] [train_predictor.py:84] - Scaler for 9 nodes saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-19 06:11:32,883 [INFO] [train_predictor.py:107] - Starting predictor training on cuda for 50 epochs...
+2025-07-19 06:12:38,898 [INFO] [utils.py:27] - Logging configured. Log will be saved to /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 06:12:39,401 [INFO] [main.py:58] - Starting full pipeline execution...
+2025-07-19 06:12:39,402 [INFO] [main.py:61] - ===== TASK: Data Generation =====
+2025-07-19 06:12:39,402 [INFO] [data_generator.py:67] - --- Generating complex multivariate grid data ---
+2025-07-19 06:12:39,585 [INFO] [data_generator.py:89] - Solving coupled swing equations for the 9-bus system...
+2025-07-19 06:12:41,559 [INFO] [data_generator.py:112] - Multivariate grid data generated and saved to /home/terigen/luosc/grid_-rl/data/grid_data_multivariate.csv
+2025-07-19 06:12:44,272 [INFO] [data_generator.py:131] - Data plot saved to /home/terigen/luosc/grid_-rl/data/generated_multivariate_data_plot.png
+2025-07-19 06:12:44,273 [INFO] [main.py:67] - ===== TASK: Predictor Training =====
+2025-07-19 06:12:44,273 [INFO] [train_predictor.py:70] - --- Phase 1: Training Multivariate Predictor (PatchTST) ---
+2025-07-19 06:12:52,282 [INFO] [train_predictor.py:146] - Epoch 1: Avg Train Loss: 0.803176, Avg Validation Loss: 0.804712
+2025-07-19 06:12:52,336 [INFO] [train_predictor.py:154] - Model improved and saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (Validation Loss: 0.804712)
+2025-07-19 06:14:12,923 [INFO] [train_predictor.py:146] - Epoch 2: Avg Train Loss: 0.783542, Avg Validation Loss: 0.797934
+2025-07-19 06:14:13,346 [INFO] [train_predictor.py:154] - Model improved and saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (Validation Loss: 0.797934)
+2025-07-19 06:15:32,825 [INFO] [train_predictor.py:146] - Epoch 3: Avg Train Loss: 0.778437, Avg Validation Loss: 0.948275
+2025-07-19 06:15:32,825 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 1/10
+2025-07-19 06:16:53,008 [INFO] [train_predictor.py:146] - Epoch 4: Avg Train Loss: 0.775111, Avg Validation Loss: 0.836983
+2025-07-19 06:16:53,009 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 2/10
+2025-07-19 06:18:08,157 [INFO] [train_predictor.py:146] - Epoch 5: Avg Train Loss: 0.772473, Avg Validation Loss: 0.801013
+2025-07-19 06:18:08,157 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 3/10
+2025-07-19 06:25:46,930 [INFO] [utils.py:27] - Logging configured. Log will be saved to /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 06:25:46,977 [INFO] [main.py:58] - Starting full pipeline execution...
+2025-07-19 06:25:46,977 [INFO] [main.py:61] - ===== TASK: Data Generation =====
+2025-07-19 06:25:46,977 [INFO] [data_generator.py:67] - --- Generating complex multivariate grid data ---
+2025-07-19 06:25:47,109 [INFO] [data_generator.py:89] - Solving coupled swing equations for the 9-bus system...
+2025-07-19 06:25:48,618 [INFO] [data_generator.py:112] - Multivariate grid data generated and saved to /home/terigen/luosc/grid_-rl/data/grid_data_multivariate.csv
+2025-07-19 06:25:49,346 [INFO] [data_generator.py:131] - Data plot saved to /home/terigen/luosc/grid_-rl/data/generated_multivariate_data_plot.png
+2025-07-19 06:25:49,346 [INFO] [main.py:67] - ===== TASK: Predictor Training =====
+2025-07-19 06:25:49,346 [INFO] [train_predictor.py:70] - --- Phase 1: Training Multivariate Predictor (PatchTST) ---
+2025-07-19 06:26:52,591 [INFO] [utils.py:27] - Logging configured. Log will be saved to /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 06:26:52,592 [INFO] [main.py:58] - Starting full pipeline execution...
+2025-07-19 06:26:52,592 [INFO] [main.py:61] - ===== TASK: Data Generation =====
+2025-07-19 06:26:52,592 [INFO] [data_generator.py:67] - --- Generating complex multivariate grid data ---
+2025-07-19 06:26:52,713 [INFO] [data_generator.py:89] - Solving coupled swing equations for the 9-bus system...
+2025-07-19 06:26:54,077 [INFO] [data_generator.py:112] - Multivariate grid data generated and saved to /home/terigen/luosc/grid_-rl/data/grid_data_multivariate.csv
+2025-07-19 06:26:54,637 [INFO] [data_generator.py:131] - Data plot saved to /home/terigen/luosc/grid_-rl/data/generated_multivariate_data_plot.png
+2025-07-19 06:26:54,637 [INFO] [main.py:67] - ===== TASK: Predictor Training =====
+2025-07-19 06:26:54,638 [INFO] [train_predictor.py:70] - --- Phase 1: Training Multivariate Predictor (PatchTST) ---
+2025-07-19 06:26:54,815 [INFO] [train_predictor.py:84] - Scaler for 9 nodes saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-19 06:26:55,354 [INFO] [train_predictor.py:107] - Starting predictor training on cuda for 50 epochs...
+2025-07-19 06:27:15,589 [INFO] [utils.py:27] - Logging configured. Log will be saved to /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 06:27:15,590 [INFO] [main.py:58] - Starting full pipeline execution...
+2025-07-19 06:27:15,590 [INFO] [main.py:61] - ===== TASK: Data Generation =====
+2025-07-19 06:27:15,590 [INFO] [data_generator.py:67] - --- Generating complex multivariate grid data ---
+2025-07-19 06:27:15,711 [INFO] [data_generator.py:89] - Solving coupled swing equations for the 9-bus system...
+2025-07-19 06:27:17,134 [INFO] [data_generator.py:112] - Multivariate grid data generated and saved to /home/terigen/luosc/grid_-rl/data/grid_data_multivariate.csv
+2025-07-19 06:27:17,570 [INFO] [data_generator.py:131] - Data plot saved to /home/terigen/luosc/grid_-rl/data/generated_multivariate_data_plot.png
+2025-07-19 06:27:17,570 [INFO] [main.py:67] - ===== TASK: Predictor Training =====
+2025-07-19 06:27:17,570 [INFO] [train_predictor.py:70] - --- Phase 1: Training Multivariate Predictor (PatchTST) ---
+2025-07-19 06:27:17,936 [INFO] [train_predictor.py:84] - Scaler for 9 nodes saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/scaler.joblib
+2025-07-19 06:27:18,615 [INFO] [train_predictor.py:107] - Starting predictor training on cuda for 50 epochs...
+2025-07-19 06:28:34,063 [INFO] [train_predictor.py:146] - Epoch 1: Avg Train Loss: 0.744470, Avg Validation Loss: 0.700544
+2025-07-19 06:28:34,287 [INFO] [train_predictor.py:154] - Model improved and saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (Validation Loss: 0.700544)
+2025-07-19 06:29:48,485 [INFO] [train_predictor.py:146] - Epoch 2: Avg Train Loss: 0.692906, Avg Validation Loss: 0.689334
+2025-07-19 06:29:48,544 [INFO] [train_predictor.py:154] - Model improved and saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (Validation Loss: 0.689334)
+2025-07-19 06:30:59,063 [INFO] [train_predictor.py:146] - Epoch 3: Avg Train Loss: 0.674910, Avg Validation Loss: 0.976779
+2025-07-19 06:30:59,064 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 1/10
+2025-07-19 06:32:10,849 [INFO] [train_predictor.py:146] - Epoch 4: Avg Train Loss: 0.666876, Avg Validation Loss: 0.702096
+2025-07-19 06:32:10,849 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 2/10
+2025-07-19 06:33:25,969 [INFO] [train_predictor.py:146] - Epoch 5: Avg Train Loss: 0.653081, Avg Validation Loss: 1.480029
+2025-07-19 06:33:25,969 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 3/10
+2025-07-19 06:34:37,270 [INFO] [train_predictor.py:146] - Epoch 6: Avg Train Loss: 0.645814, Avg Validation Loss: 1.558853
+2025-07-19 06:34:37,270 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 4/10
+2025-07-19 06:36:01,611 [INFO] [train_predictor.py:146] - Epoch 7: Avg Train Loss: 0.638517, Avg Validation Loss: 0.662105
+2025-07-19 06:36:01,901 [INFO] [train_predictor.py:154] - Model improved and saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (Validation Loss: 0.662105)
+2025-07-19 06:37:19,732 [INFO] [train_predictor.py:146] - Epoch 8: Avg Train Loss: 0.634062, Avg Validation Loss: 0.646134
+2025-07-19 06:37:20,015 [INFO] [train_predictor.py:154] - Model improved and saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (Validation Loss: 0.646134)
+2025-07-19 06:38:33,346 [INFO] [train_predictor.py:146] - Epoch 9: Avg Train Loss: 0.633099, Avg Validation Loss: 0.867845
+2025-07-19 06:38:33,346 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 1/10
+2025-07-19 06:39:46,976 [INFO] [train_predictor.py:146] - Epoch 10: Avg Train Loss: 0.629005, Avg Validation Loss: 0.667399
+2025-07-19 06:39:46,976 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 2/10
+2025-07-19 06:41:03,750 [INFO] [train_predictor.py:146] - Epoch 11: Avg Train Loss: 0.625109, Avg Validation Loss: 0.758264
+2025-07-19 06:41:03,750 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 3/10
+2025-07-19 06:42:19,781 [INFO] [train_predictor.py:146] - Epoch 12: Avg Train Loss: 0.625175, Avg Validation Loss: 1.031477
+2025-07-19 06:42:19,781 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 4/10
+2025-07-19 06:43:36,732 [INFO] [train_predictor.py:146] - Epoch 13: Avg Train Loss: 0.623362, Avg Validation Loss: 1.524807
+2025-07-19 06:43:36,732 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 5/10
+2025-07-19 06:44:53,239 [INFO] [train_predictor.py:146] - Epoch 14: Avg Train Loss: 0.621118, Avg Validation Loss: 0.614946
+2025-07-19 06:44:53,564 [INFO] [train_predictor.py:154] - Model improved and saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (Validation Loss: 0.614946)
+2025-07-19 06:46:07,729 [INFO] [train_predictor.py:146] - Epoch 15: Avg Train Loss: 0.623750, Avg Validation Loss: 0.955661
+2025-07-19 06:46:07,729 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 1/10
+2025-07-19 06:47:20,018 [INFO] [train_predictor.py:146] - Epoch 16: Avg Train Loss: 0.618069, Avg Validation Loss: 0.710109
+2025-07-19 06:47:20,018 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 2/10
+2025-07-19 06:48:39,707 [INFO] [train_predictor.py:146] - Epoch 17: Avg Train Loss: 0.617552, Avg Validation Loss: 0.596083
+2025-07-19 06:48:40,052 [INFO] [train_predictor.py:154] - Model improved and saved to /home/terigen/luosc/grid_-rl/saved_models/patchtst_multivariate/predictor.pth (Validation Loss: 0.596083)
+2025-07-19 06:49:52,601 [INFO] [train_predictor.py:146] - Epoch 18: Avg Train Loss: 0.615290, Avg Validation Loss: 1.133125
+2025-07-19 06:49:52,602 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 1/10
+2025-07-19 06:51:08,351 [INFO] [train_predictor.py:146] - Epoch 19: Avg Train Loss: 0.614863, Avg Validation Loss: 1.212253
+2025-07-19 06:51:08,352 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 2/10
+2025-07-19 06:52:31,121 [INFO] [train_predictor.py:146] - Epoch 20: Avg Train Loss: 0.607858, Avg Validation Loss: 0.677176
+2025-07-19 06:52:31,121 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 3/10
+2025-07-19 06:53:44,453 [INFO] [train_predictor.py:146] - Epoch 21: Avg Train Loss: 0.607808, Avg Validation Loss: 1.081920
+2025-07-19 06:53:44,453 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 4/10
+2025-07-19 06:55:00,092 [INFO] [train_predictor.py:146] - Epoch 22: Avg Train Loss: 0.603122, Avg Validation Loss: 0.814354
+2025-07-19 06:55:00,092 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 5/10
+2025-07-19 06:56:14,961 [INFO] [train_predictor.py:146] - Epoch 23: Avg Train Loss: 0.608081, Avg Validation Loss: 1.497351
+2025-07-19 06:56:14,962 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 6/10
+2025-07-19 06:57:29,257 [INFO] [train_predictor.py:146] - Epoch 24: Avg Train Loss: 0.600919, Avg Validation Loss: 1.135468
+2025-07-19 06:57:29,258 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 7/10
+2025-07-19 06:58:51,806 [INFO] [train_predictor.py:146] - Epoch 25: Avg Train Loss: 0.600567, Avg Validation Loss: 0.912625
+2025-07-19 06:58:51,807 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 8/10
+2025-07-19 07:00:08,089 [INFO] [train_predictor.py:146] - Epoch 26: Avg Train Loss: 0.599099, Avg Validation Loss: 0.666837
+2025-07-19 07:00:08,089 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 9/10
+2025-07-19 07:01:26,181 [INFO] [train_predictor.py:146] - Epoch 27: Avg Train Loss: 0.596764, Avg Validation Loss: 0.826678
+2025-07-19 07:01:26,181 [INFO] [train_predictor.py:161] - Validation loss did not improve. Early stopping counter: 10/10
+2025-07-19 07:01:26,181 [INFO] [train_predictor.py:166] - Early stopping triggered. Ending training.
+2025-07-19 07:01:26,183 [INFO] [main.py:73] - ===== TASK: Reflector Training =====
+2025-07-19 07:01:26,183 [INFO] [train_reflector.py:16] - --- Phase 2: Training Reflector on Multivariate Data ---
+2025-07-19 07:01:26,183 [INFO] [train_reflector.py:19] - Loading data, scaler, and the pre-trained predictor...
+2025-07-19 07:10:38,096 [INFO] [utils.py:27] - Logging configured. Log will be saved to /home/terigen/luosc/grid_-rl/logs/runtime.log
+2025-07-19 07:10:38,121 [INFO] [main.py:64] - Skipping data generation.
+2025-07-19 07:10:38,121 [INFO] [main.py:70] - Skipping predictor training.
+2025-07-19 07:10:38,121 [INFO] [main.py:73] - ===== TASK: Reflector Training =====
+2025-07-19 07:10:38,121 [INFO] [train_reflector.py:18] - --- Phase 2: Training Reflector on Multivariate Data ---
+2025-07-19 07:10:38,208 [INFO] [train_reflector.py:21] - Loading data, scaler, and the pre-trained predictor...
+2025-07-19 07:10:39,211 [INFO] [train_reflector.py:28] - Initializing lazy layers of the predictor model...
+2025-07-19 07:10:39,564 [INFO] [train_reflector.py:46] - RL agent will be trained on the validation set (7500 data points).
+2025-07-19 07:10:39,567 [INFO] [train_reflector.py:53] - Environment has been wrapped with VecNormalize.
+2025-07-19 07:10:39,606 [INFO] [train_reflector.py:76] - Starting PPO training for 250000 total timesteps...
+2025-07-19 07:10:39,972 [INFO] [callbacks.py:37] - Metrics logging started. Data will be saved to /home/terigen/luosc/grid_-rl/logs/training_metrics.csv

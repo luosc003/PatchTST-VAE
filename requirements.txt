@@ -1,0 +1,10 @@
+torch
+transformers
+stable-baselines3[extra]
+gymnasium
+pandas
+scikit-learn
+matplotlib
+joblib
+tqdm
+scipy

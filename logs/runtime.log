@@ -1,0 +1,17 @@
+2025-08-06 14:51:59,076 [INFO] [root:27] - Logging configured. Log will be saved to /home/terigen/luosc/0806/logs/runtime.log
+2025-08-06 14:51:59,108 [INFO] [root:73] - ===== TASK: Inference & Visualization =====
+2025-08-06 14:51:59,108 [INFO] [root:18] - --- Phase 3: Running Inference ---
+2025-08-06 14:51:59,566 [INFO] [root:26] - Performing dummy forward pass to initialize model structure...
+2025-08-06 14:51:59,834 [INFO] [root:36] - Uncertainty head lazily initialized with input dimension 64.
+2025-08-06 14:51:59,853 [INFO] [root:30] - Loading pre-trained predictor state from /home/terigen/luosc/0806/saved_models/patchtst_multivariate/predictor.pth
+2025-08-06 14:51:59,941 [INFO] [root:36] - All models loaded successfully.
+2025-08-06 14:51:59,941 [INFO] [root:45] - Test set size: 7500 data points.
+2025-08-06 14:51:59,951 [INFO] [root:69] - Running inference on test set for 7237 steps...
+2025-08-06 14:56:31,892 [INFO] [root:130] - 
+--- Quantitative Performance ---
+2025-08-06 14:56:31,892 [INFO] [root:131] - | Metric      | Predictor Only | With Reflector | Improvement |
+2025-08-06 14:56:31,893 [INFO] [root:132] - |-------------|----------------|----------------|-------------|
+2025-08-06 14:56:31,893 [INFO] [root:133] - | MSE         | 0.000798       | 0.000786       |       1.58% |
+2025-08-06 14:56:31,893 [INFO] [root:136] - | MAE         | 0.019370       | 0.019218       |       0.78% |
+2025-08-06 14:56:33,967 [INFO] [root:184] - Inference plot saved to /home/terigen/luosc/0806/logs/inference_comparison_plot.png
+2025-08-06 14:56:34,410 [INFO] [root:76] - Pipeline execution finished.

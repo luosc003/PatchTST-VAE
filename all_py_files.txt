@@ -1,0 +1,1735 @@
+================================================================================
+[1] FILE: /home/terigen/luosc/0806/coll.py
+================================================================================
+import os
+
+def collect_py_files(src_dir: str, output_file: str):
+    # 确保输出文件夹存在 / Ensure output directory exists
+    os.makedirs(os.path.dirname(output_file) or ".", exist_ok=True)
+
+    # 收集所有 .py 文件 / Collect all .py files
+    py_files = []
+    for root, _, files in os.walk(src_dir):
+        for file in files:
+            if file.endswith(".py"):
+                py_files.append(os.path.join(root, file))
+    
+    # 排序文件路径 / Sort files by path
+    py_files.sort(key=lambda x: x.lower())
+
+    with open(output_file, "w", encoding="utf-8") as out_f:
+        for idx, file_path in enumerate(py_files, 1):
+            # 读取文件内容 / Read file content
+            try:
+                with open(file_path, "r", encoding="utf-8") as f:
+                    content = f.read()
+            except Exception as e:
+                content = f"[Error reading file: {e}]"
+
+            # 输出格式 / Output format
+            out_f.write("=" * 80 + "\n")
+            out_f.write(f"[{idx}] FILE: {os.path.abspath(file_path)}\n")
+            out_f.write("=" * 80 + "\n")
+            out_f.write(content)
+            out_f.write("\n\n")  # 空两行分隔文件 / Two blank lines between files
+
+    print(f"✅ 已完成搜集 {len(py_files)} 个 .py 文件，结果保存在 {output_file}")
+    print(f"✅ Collected {len(py_files)} .py files, saved to {output_file}")
+
+
+if __name__ == "__main__":
+    # 示例使用 / Example usage
+    src_directory = "./"                   # 目标文件夹 / Target folder
+    output_filename = "./all_py_files.txt"  # 输出文件 / Output file
+    collect_py_files(src_directory, output_filename)
+
+
+================================================================================
+[2] FILE: /home/terigen/luosc/0806/main.py
+================================================================================
+import argparse
+import sys
+from pathlib import Path
+import logging
+
+# Ensure the project root is in the Python path
+project_root = Path(__file__).resolve().parent
+sys.path.insert(0, str(project_root))
+
+from src.utils import setup_logging
+from src.data_generator import generate_grid_data
+from src.train_predictor import train_predictor
+from src.train_reflector import train_reflector
+from src.inference import run_inference
+
+
+def main():
+    """Main execution pipeline for the research project."""
+    logger = setup_logging()
+    parser = argparse.ArgumentParser(
+        description="A research pipeline for power grid reflective prediction adjustment."
+    )
+    parser.add_argument(
+        "--skip-generation", action="store_true", help="Skip the data generation step."
+    )
+    parser.add_argument(
+        "--skip-predictor-train",
+        action="store_true",
+        help="Skip the predictor training step.",
+    )
+    parser.add_argument(
+        "--skip-reflector-train",
+        action="store_true",
+        help="Skip the reflector training step.",
+    )
+    parser.add_argument(
+        "--run-inference",
+        action="store_true",
+        help="Only run the inference and visualization step.",
+    )
+    parser.add_argument(
+        "--all", action="store_true", help="Run all steps from scratch."
+    )
+    args = parser.parse_args()
+
+    if args.all:
+        run_gen = run_pred_train = run_refl_train = run_inf = True
+    elif args.run_inference:
+        run_gen = run_pred_train = run_refl_train = False
+        run_inf = True
+    else:
+        run_gen = not args.skip_generation
+        run_pred_train = not args.skip_predictor_train
+        run_refl_train = not args.skip_reflector_train
+        # Inference is only run if explicitly requested or as part of 'all'
+        run_inf = args.run_inference
+
+    if args.all:
+        logger.info("Starting full pipeline execution...")
+
+    if run_gen:
+        logger.info("===== TASK: Data Generation =====")
+        generate_grid_data()
+    else:
+        logger.info("Skipping data generation.")
+
+    if run_pred_train:
+        logger.info("===== TASK: Predictor Training =====")
+        train_predictor()
+    else:
+        logger.info("Skipping predictor training.")
+
+    if run_refl_train:
+        logger.info("===== TASK: Reflector Training =====")
+        train_reflector()
+    else:
+        logger.info("Skipping reflector training.")
+
+    if run_inf:
+        logger.info("===== TASK: Inference & Visualization =====")
+        run_inference()
+    elif not (run_gen or run_pred_train or run_refl_train):
+        logger.info(
+            "No tasks selected. Use --all, --run-inference, or omit 'skip' flags to run tasks."
+        )
+
+    logger.info("Pipeline execution finished.")
+
+if __name__ == "__main__":
+    main()
+
+
+================================================================================
+[3] FILE: /home/terigen/luosc/0806/src/.ipynb_checkpoints/data_generator-checkpoint.py
+================================================================================
+import numpy as np
+import pandas as pd
+from scipy.integrate import solve_ivp
+import matplotlib.pyplot as plt
+import logging
+from src.config import *
+
+
+def get_ieee9_bus_data():
+    """Returns standard IEEE 9-bus system parameters."""
+    gen_data = {
+        "H": np.array([23.64, 6.4, 3.01]),  # Inertia constants
+        "D": np.array([0.01, 0.01, 0.01]),  # Damping coefficients
+        "P_m": np.array([0.716, 1.63, 0.85]),  # Mechanical power input
+        "E": np.array([1.025, 1.025, 1.025]),  # Internal voltages
+    }
+    Y_bus = np.array(
+        [
+            [1.0 - 0.0j, -0.2 - 0.5j, -0.3 - 0.4j, 0, -0.5 + 0.1j, 0, 0, 0, 0],
+            [-0.2 - 0.5j, 1.5 - 0.0j, -0.4 - 0.3j, 0, 0, -0.9 + 0.2j, 0, 0, 0],
+            [-0.3-0.4j, -0.4-0.3j, 2.0-0.0j, -0.6-0.2j, 0, 0, -0.7+0.1j, 0, 0],
+            [0, 0, -0.6 - 0.2j, 1.2 - 0.0j, -0.3 - 0.1j, -0.3 - 0.1j, 0, 0, 0],
+            [-0.5+0.1j, 0, 0, -0.3-0.1j, 1.8-0.0j, -0.4-0.3j, 0, -0.6+0.1j, 0],
+            [0, -0.9+0.2j, 0, -0.3-0.1j, -0.4-0.3j, 2.1-0.0j, 0, 0, -0.5+0.1j],
+            [0, 0, -0.7+0.1j, 0, 0, 0, 1.4-0.0j, -0.3-0.2j, -0.4-0.2j],
+            [0, 0, 0, 0, -0.6+0.1j, 0, -0.3-0.2j, 1.6-0.0j, -0.7-0.1j],
+            [0, 0, 0, 0, 0, -0.5+0.1j, -0.4-0.2j, -0.7-0.1j, 2.0-0.0j],
+        ],
+        dtype=np.complex64,
+    )
+    load_data = {"P_L": np.array([0, 0, 0, 0, 1.25, 0.9, 1.0, 0, 0])} # Electrical loads
+    return gen_data, Y_bus, load_data
+
+
+def swing_equation_system(t, y, gen_data, Y_bus, load_data, wind_Pm, disturbance_Pl):
+    """Defines the system of swing equations for the power grid."""
+    num_gen = len(gen_data["H"])
+    delta = y[0:num_gen]  # Rotor angles
+    omega = y[num_gen:]  # Rotor speed deviations
+    P_e = np.zeros(num_gen)  # Electrical power output
+    E = gen_data["E"]
+
+    # Calculate electrical power output
+    for i in range(num_gen):
+        for j in range(NUM_BUSES):
+            V_j = 1.0  # Assume constant voltage magnitude for non-generator buses
+            mag_Y_ij = np.abs(Y_bus[i, j])
+            angle_Y_ij = np.angle(Y_bus[i, j])
+            delta_j = delta[j] if j < num_gen else 0
+            P_e[i] += E[i] * V_j * mag_Y_ij * np.cos(delta[i] - delta_j - angle_Y_ij)
+
+    P_m = gen_data["P_m"].copy()
+    P_m[0] = wind_Pm(t)  # Inject wind power at Gen 1
+
+    P_L = load_data["P_L"].copy()
+    if DISTURBANCE_START_TIME <= t <= DISTURBANCE_END_TIME:
+        P_L[DISTURBANCE_BUS_IDX] += disturbance_Pl # Apply load disturbance
+
+    P_m_net = P_m - P_L[:num_gen]
+    d_delta_dt = omega
+    d_omega_dt = (P_m_net - P_e - gen_data["D"] * omega) / (2 * gen_data["H"])
+    return np.concatenate((d_delta_dt, d_omega_dt))
+
+
+def generate_grid_data():
+    """Generates and saves the multivariate power grid time-series data."""
+    logging.info("--- Generating complex multivariate grid data ---")
+    gen_data, Y_bus, load_data = get_ieee9_bus_data()
+    num_gen = len(gen_data["H"])
+
+    # Generate wind power using an Ornstein-Uhlenbeck process
+    dt = T_SPAN_END / N_POINTS
+    wind_process = np.zeros(N_POINTS)
+    wind_process[0] = WIND_MU
+    for i in range(1, N_POINTS):
+        dW = np.random.normal(0, np.sqrt(dt))
+        wind_process[i] = (
+            wind_process[i - 1]
+            + WIND_THETA * (WIND_MU - wind_process[i - 1]) * dt
+            + WIND_SIGMA * dW
+        )
+    t_eval = np.linspace(0, T_SPAN_END, N_POINTS)
+
+    def wind_Pm_interp(t):
+        return np.interp(t, t_eval, wind_process)
+
+    # Solve the differential equations
+    y0 = np.zeros(2 * num_gen)  # Initial conditions
+    logging.info("Solving coupled swing equations for the 9-bus system...")
+    sol = solve_ivp(
+        swing_equation_system,
+        [0, T_SPAN_END],
+        y0,
+        t_eval=t_eval,
+        args=(gen_data, Y_bus, load_data, wind_Pm_interp, DISTURBANCE_MAGNITUDE),
+        method="RK45",
+    )
+
+    # Map generator frequencies to bus frequencies
+    omega_gen = sol.y[num_gen:]
+    bus_freq_dev = np.zeros((N_POINTS, NUM_BUSES))
+    bus_freq_dev[:, 0:5] = omega_gen[0, :][:, np.newaxis]
+    bus_freq_dev[:, 5:7] = omega_gen[1, :][:, np.newaxis]
+    bus_freq_dev[:, 7:9] = omega_gen[2, :][:, np.newaxis]
+
+    # Create and save DataFrame
+    col_names = [f"bus_{i+1}_freq_dev" for i in range(NUM_BUSES)]
+    df = pd.DataFrame(bus_freq_dev, columns=col_names)
+    df.insert(0, "time", sol.t)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    df.to_csv(DATA_PATH, index=False)
+    logging.info(f"Multivariate grid data generated and saved to {DATA_PATH}")
+
+    # Plot the generated data
+    plt.figure(figsize=(15, 8))
+    for i in range(NUM_BUSES):
+        plt.plot(
+            df["time"],
+            df[f"bus_{i+1}_freq_dev"],
+            label=f"Bus {i+1} Freq Dev",
+            alpha=0.7,
+        )
+    plt.title("Generated Grid Frequency Deviation (9-Bus System with Wind)")
+    plt.xlabel("Time (s)")
+    plt.ylabel("Frequency Deviation (p.u.)")
+    plt.legend(loc="upper right", ncol=3)
+    plt.grid(True, linestyle="--", alpha=0.6)
+    plt.tight_layout()
+    plot_path = DATA_DIR / "generated_multivariate_data_plot.png"
+    plt.savefig(plot_path)
+    logging.info(f"Data plot saved to {plot_path}")
+
+================================================================================
+[4] FILE: /home/terigen/luosc/0806/src/.ipynb_checkpoints/environment-checkpoint.py
+================================================================================
+import gymnasium as gym
+import numpy as np
+import torch
+from src.config import *
+from src.models import PredictorWithUncertainty
+
+
+class ReflectiveEnv(gym.Env):
+    """
+    A custom Gym environment for the Reflector agent.
+    The agent observes the predictor's output and uncertainty,
+    and chooses an action to adjust the prediction.
+    """
+
+    metadata = {"render_modes": ["human"]}
+
+    def __init__(self, data, predictor_model, scaler):
+        super().__init__()
+        self.data = data
+        self.predictor = predictor_model.to(DEVICE).eval()
+        self.scaler = scaler
+        self.scaled_data = self.scaler.transform(self.data)
+
+        # Action: A single value [-1, 1] to scale the uncertainty adjustment.
+        self.action_space = gym.spaces.Box(
+            low=-1.0, high=1.0, shape=(RL_ACTION_DIM,), dtype=np.float32
+        )
+
+        # Observation: State vector from the predictor.
+        self.observation_space = gym.spaces.Box(
+            low=-np.inf, high=np.inf, shape=(RL_STATE_DIM,), dtype=np.float32
+        )
+
+        # Define the valid range of steps for an episode
+        self.start_step = CONTEXT_LENGTH
+        self.end_step = len(self.scaled_data) - PREDICTION_LENGTH
+
+        self.current_step = 0
+        self.cumulative_mse = 0.0
+
+    def _get_state(self):
+        """
+        Constructs the state for the current timestep.
+        The state includes a summary of historical data, the raw prediction,
+        the predicted error distribution (mu, log_var), and cumulative error.
+        """
+        history = self.scaled_data[self.current_step - CONTEXT_LENGTH : self.current_step]
+        with torch.no_grad():
+            history_tensor = (
+                torch.tensor(history, dtype=torch.float32).unsqueeze(0).to(DEVICE)
+            )
+            # Get model outputs
+            raw_prediction, mu, log_var, history_summary = self.predictor(history_tensor)
+            # Move to CPU and numpy
+            raw_prediction, mu, log_var, history_summary = (
+                raw_prediction.squeeze(0).cpu().numpy(),
+                mu.squeeze(0).cpu().numpy(),
+                log_var.squeeze(0).cpu().numpy(),
+                history_summary.squeeze(0).cpu().numpy(),
+            )
+
+        state = np.concatenate(
+            [
+                history_summary,
+                raw_prediction,
+                mu,
+                log_var,
+                np.atleast_1d(np.tanh(self.cumulative_mse)),
+            ]
+        )
+        return state, raw_prediction, mu, log_var
+
+    def reset(self, seed=None, options=None):
+        super().reset(seed=seed)
+        self.current_step = self.start_step
+        self.cumulative_mse = 0.0
+        # Get the initial state
+        state, _, _, _ = self._get_state()
+        return state, {}
+
+    def step(self, action):
+        """
+        Execute one step in the environment.
+        Calculates the reward based on the agent's action.
+        """
+        state, raw_prediction, mu, log_var = self._get_state()
+
+        # The agent's action determines the confidence/scaling of the adjustment.
+        # We use tanh to squash the raw action to [-1, 1].
+        action_value = np.tanh(action[0])
+
+        # Generate the 'denoising' adjustment based on the learned error distribution
+        # This is the core of the VAE-style reflection.
+        epsilon = np.random.normal(size=mu.shape)
+        sampled_uncertainty = mu + np.exp(0.5 * log_var) * epsilon
+
+        # The final adjustment is the scaled uncertainty
+        adjustment = np.clip(
+            action_value * sampled_uncertainty, -MAX_ADJUSTMENT, MAX_ADJUSTMENT
+        )
+        final_prediction = raw_prediction + adjustment
+
+        # Get the ground truth for comparison
+        ground_truth = self.scaled_data[
+            self.current_step : self.current_step + PREDICTION_LENGTH, TARGET_NODE_INDEX
+        ]
+
+        # Calculate MSE before and after adjustment
+        mse_raw = np.mean((raw_prediction - ground_truth) ** 2)
+        mse_final = np.mean((final_prediction - ground_truth) ** 2)
+
+        # --- REWARD CALCULATION ---
+        # Reward is based on the improvement in MSE, with a penalty for large adjustments.
+        # 1. Reward for improvement: Directly proportional to the reduction in MSE.
+        improvement = mse_raw - mse_final
+        reward_improvement = improvement * REWARD_SCALE_FACTOR
+
+        # 2. Penalty for action magnitude: Penalize the squared magnitude of the adjustment
+        #    to discourage excessively large or unstable corrections.
+        action_penalty = STABILITY_PENALTY_WEIGHT * np.mean(np.square(adjustment))
+
+        # 3. Total reward
+        reward = reward_improvement - action_penalty
+        reward = np.clip(reward, REWARD_CLIP_RANGE[0], REWARD_CLIP_RANGE[1])
+
+        # Update state and check for episode termination
+        self.cumulative_mse += mse_final
+        self.current_step += 1
+        done = self.current_step >= self.end_step
+
+        if done:
+            next_state = np.zeros(self.observation_space.shape, dtype=np.float32)
+        else:
+            next_state, _, _, _ = self._get_state()
+
+        info = {
+            "improvement": improvement,
+            "mse_final": mse_final,
+            "reward": reward,
+            "reward_improvement": reward_improvement,
+            "action_penalty": action_penalty,
+        }
+        return next_state, float(reward), done, False, info
+
+================================================================================
+[5] FILE: /home/terigen/luosc/0806/src/.ipynb_checkpoints/inference-checkpoint.py
+================================================================================
+import pandas as pd
+import numpy as np
+import joblib
+import matplotlib.pyplot as plt
+from tqdm import tqdm
+from sklearn.metrics import mean_squared_error, mean_absolute_error
+from stable_baselines3 import PPO
+from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
+import logging
+import torch
+from src.config import *
+from src.models import PredictorWithUncertainty
+from src.environment import ReflectiveEnv
+
+
+def run_inference(n_samples: int = 100):
+    """Phase 3: Run inference on the test set and visualize results."""
+    logging.info("--- Phase 3: Running Inference on Multivariate Data ---")
+    logging.info("Loading test data, scaler, and trained models...")
+    try:
+        df = pd.read_csv(DATA_PATH).drop(columns=["time"])
+        full_data = df.values
+        scaler = joblib.load(SCALER_PATH)
+        # Load Predictor
+        predictor_model = PredictorWithUncertainty()
+        predictor_model.load_state_dict(
+            torch.load(PREDICTOR_PATH, map_location=DEVICE)
+        )
+        predictor_model.to(DEVICE).eval()
+        # Load Reflector
+        reflector_model = PPO.load(str(REFLECTOR_PATH), device=DEVICE)
+        logging.info("Models loaded successfully.")
+    except FileNotFoundError as e:
+        logging.error(f"Failed to load required file: {e}. Please ensure all models are trained.")
+        return
+
+    # Prepare test data
+    train_size = int(len(full_data) * TRAIN_SPLIT)
+    val_size = int(len(full_data) * VAL_SPLIT)
+    test_data = full_data[train_size + val_size :]
+    test_data_scaled = scaler.transform(test_data)
+    logging.info(f"Test set size: {len(test_data)} data points.")
+
+    # Prepare the normalized environment for inference
+    dummy_env = DummyVecEnv([lambda: ReflectiveEnv(test_data, predictor_model, scaler)])
+    vec_env = VecNormalize.load(str(VEC_NORMALIZE_PATH), dummy_env)
+    vec_env.training = False
+    vec_env.norm_reward = False
+    logging.info(f"Normalization stats loaded from {VEC_NORMALIZE_PATH}.")
+
+    ground_truths, raw_predictions, final_predictions_samples = [], [], []
+    cumulative_mse_test = 0.0
+    logging.info(f"Running model on test set with {n_samples} samples per step...")
+
+    # Loop through the test set
+    for i in tqdm(range(CONTEXT_LENGTH, len(test_data_scaled) - PREDICTION_LENGTH)):
+        history_scaled = test_data_scaled[i - CONTEXT_LENGTH : i]
+        with torch.no_grad():
+            history_tensor = (
+                torch.tensor(history_scaled, dtype=torch.float32)
+                .unsqueeze(0)
+                .to(DEVICE)
+            )
+            raw_pred_scaled, mu, log_var, history_summary = predictor_model(history_tensor)
+            raw_pred_scaled, mu, log_var, history_summary = (
+                raw_pred_scaled.squeeze(0).cpu().numpy(),
+                mu.squeeze(0).cpu().numpy(),
+                log_var.squeeze(0).cpu().numpy(),
+                history_summary.squeeze(0).cpu().numpy(),
+            )
+
+        # Construct state and get action from Reflector
+        state = np.concatenate(
+            [
+                history_summary,
+                raw_pred_scaled,
+                mu,
+                log_var,
+                np.atleast_1d(np.tanh(cumulative_mse_test)),
+            ]
+        )
+        normalized_state = vec_env.normalize_obs(state)
+        action, _ = reflector_model.predict(normalized_state, deterministic=True)
+        action_value = np.tanh(action[0])
+
+        # Sample multiple final predictions for uncertainty visualization
+        step_predictions_scaled = []
+        for _ in range(n_samples):
+            epsilon = np.random.normal(size=mu.shape)
+            sampled_uncertainty = mu + np.exp(0.5 * log_var) * epsilon
+            adjustment = np.clip(
+                action_value * sampled_uncertainty, -MAX_ADJUSTMENT, MAX_ADJUSTMENT
+            )
+            final_pred_scaled = raw_pred_scaled + adjustment
+            step_predictions_scaled.append(final_pred_scaled)
+
+        # Calculate metrics with the mean of the samples
+        mean_final_pred_scaled = np.mean(step_predictions_scaled, axis=0)
+        ground_truth_scaled = test_data_scaled[
+            i : i + PREDICTION_LENGTH, TARGET_NODE_INDEX
+        ]
+        cumulative_mse_test += np.mean(
+            (mean_final_pred_scaled - ground_truth_scaled) ** 2
+        )
+
+        # Inverse transform for plotting and final evaluation
+        gt_unscaled = test_data[i : i + PREDICTION_LENGTH, TARGET_NODE_INDEX]
+
+        dummy_raw = np.zeros((PREDICTION_LENGTH, NUM_BUSES))
+        dummy_raw[:, TARGET_NODE_INDEX] = raw_pred_scaled
+        raw_pred_unscaled = scaler.inverse_transform(dummy_raw)[:, TARGET_NODE_INDEX]
+
+        final_preds_unscaled = []
+        for p_scaled in step_predictions_scaled:
+            dummy_final = np.zeros((PREDICTION_LENGTH, NUM_BUSES))
+            dummy_final[:, TARGET_NODE_INDEX] = p_scaled
+            final_preds_unscaled.append(
+                scaler.inverse_transform(dummy_final)[:, TARGET_NODE_INDEX]
+            )
+
+        ground_truths.append(gt_unscaled)
+        raw_predictions.append(raw_pred_unscaled)
+        final_predictions_samples.append(final_preds_unscaled)
+
+    if not ground_truths:
+        logging.warning("No predictions were generated. Aborting inference analysis.")
+        return
+
+    # Flatten results for overall metrics calculation
+    gt_flat = np.concatenate(ground_truths)
+    raw_flat = np.concatenate(raw_predictions)
+    final_mean_flat = np.concatenate([np.mean(p, axis=0) for p in final_predictions_samples])
+
+    # --- Quantitative Performance Comparison ---
+    logging.info("\n" + "=" * 80 + "\n--- Quantitative Performance (Full Timespan) ---\n" + "-" * 80)
+    mse_raw = mean_squared_error(gt_flat, raw_flat)
+    mse_final = mean_squared_error(gt_flat, final_mean_flat)
+    mae_raw = mean_absolute_error(gt_flat, raw_flat)
+    mae_final = mean_absolute_error(gt_flat, final_mean_flat)
+    improvement_mse = ((mse_raw - mse_final) / mse_raw * 100) if mse_raw > 0 else 0
+    improvement_mae = ((mae_raw - mae_final) / mae_raw * 100) if mae_raw > 0 else 0
+
+    logging.info(f"| Metric                | Predictor Only (Raw) | Reflector (Adjusted) | Improvement |")
+    logging.info(f"|-----------------------|----------------------|----------------------|-------------|")
+    logging.info(f"| Mean Squared Error    | {mse_raw:<20.8f} | {mse_final:<20.8f} | {improvement_mse:>10.2f}% |")
+    logging.info(f"| Mean Absolute Error   | {mae_raw:<20.8f} | {mae_final:<20.8f} | {improvement_mae:>10.2f}% |")
+    logging.info("=" * 80 + "\n")
+
+    # --- Visualization ---
+    plot_start_index = 200 * PREDICTION_LENGTH
+    plot_len = 500
+    plot_indices = range(plot_len)
+
+    gt_plot = gt_flat[plot_start_index : plot_start_index + plot_len]
+    raw_plot = raw_flat[plot_start_index : plot_start_index + plot_len]
+    final_mean_plot = final_mean_flat[plot_start_index : plot_start_index + plot_len]
+    final_std_flat = np.concatenate([np.std(p, axis=0) for p in final_predictions_samples])
+    final_std_plot = final_std_flat[plot_start_index : plot_start_index + plot_len]
+
+    plt.figure(figsize=(15, 8))
+    plt.plot(plot_indices, gt_plot, label=f"Ground Truth (Bus {TARGET_NODE_INDEX+1})", color="black", zorder=5, linewidth=2)
+    plt.plot(plot_indices, raw_plot, label="Predictor Only (Raw)", color="dodgerblue", linestyle="--")
+    plt.plot(plot_indices, final_mean_plot, label="Reflector (Mean Adjusted)", color="crimson")
+    plt.fill_between(
+        plot_indices,
+        final_mean_plot - 1.96 * final_std_plot,
+        final_mean_plot + 1.96 * final_std_plot,
+        color="crimson",
+        alpha=0.2,
+        label="95% Confidence Interval",
+    )
+    plt.title(f"Prediction Comparison on Target Node {TARGET_NODE_INDEX+1}")
+    plt.xlabel("Time Step")
+    plt.ylabel("Frequency Deviation (p.u.)")
+    plt.legend()
+    plt.grid(True, linestyle="--", alpha=0.6)
+    plt.tight_layout()
+    plt.savefig(LOG_DIR / "inference_comparison_plot.png")
+    logging.info(f"Inference plot saved to {LOG_DIR / 'inference_comparison_plot.png'}")
+    plt.show()
+
+================================================================================
+[6] FILE: /home/terigen/luosc/0806/src/__init__.py
+================================================================================
+
+
+================================================================================
+[7] FILE: /home/terigen/luosc/0806/src/callbacks.py
+================================================================================
+import csv
+from pathlib import Path
+import logging
+import numpy as np
+from stable_baselines3.common.callbacks import BaseCallback
+
+
+class MetricsLoggerCallback(BaseCallback):
+    """
+    A custom callback that logs key training metrics to a CSV file.
+    """
+
+    def __init__(self, log_path: Path, verbose=0):
+        super().__init__(verbose)
+        self.log_path = log_path
+        self.csv_file = None
+        self.csv_writer = None
+        self.headers = [
+            "time/total_timesteps",
+            "rollout/ep_rew_mean",
+            "rollout/ep_len_mean",
+            "info/improvement",
+            "info/mse_final",
+            "info/stability_penalty",
+            "info/action_value",
+            "train/loss",
+            "train/approx_kl",
+            "train/clip_fraction",
+            "train/entropy_loss",
+            "train/explained_variance",
+            "train/policy_gradient_loss",
+            "train/value_loss",
+            "train/std",
+        ]
+
+    def _on_training_start(self) -> None:
+        """Called at the start of training."""
+        self.log_path.parent.mkdir(parents=True, exist_ok=True)
+        self.csv_file = open(self.log_path, "w", newline="")
+        self.csv_writer = csv.DictWriter(
+            self.csv_file, fieldnames=self.headers, extrasaction="ignore"
+        )
+        self.csv_writer.writeheader()
+        logging.info(f"Metrics logging started. Data will be saved to {self.log_path}")
+
+    def _on_step(self) -> bool:
+        """Called at each step, logs data to the CSV."""
+        if self.logger.name_to_value:
+            log_data = {"time/total_timestesteps": self.num_timesteps}
+
+            for key in self.headers:
+                if key in self.logger.name_to_value:
+                    log_data[key] = self.logger.name_to_value[key]
+
+            if self.model.ep_info_buffer:
+                infos = [ep_info for ep_info in self.model.ep_info_buffer]
+                if infos:
+                    for key in self.headers:
+                        if key.startswith("info/"):
+                            info_key = key.split("/")[1]
+                            if info_key in infos[0]:
+                                log_data[key] = np.mean(
+                                    [info[info_key] for info in infos]
+                                )
+
+            self.csv_writer.writerow(log_data)
+        return True
+
+    def _on_training_end(self) -> None:
+        """Called at the end of training."""
+        if self.csv_file:
+            self.csv_file.close()
+        logging.info("Metrics logging finished.")
+
+
+================================================================================
+[8] FILE: /home/terigen/luosc/0806/src/config.py
+================================================================================
+from pathlib import Path
+import torch
+
+# --- Path Configuration ---
+BASE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BASE_DIR.parent
+DATA_DIR = ROOT_DIR / "data"
+MODEL_DIR = ROOT_DIR / "saved_models"
+LOG_DIR = ROOT_DIR / "logs"
+DATA_PATH = DATA_DIR / "grid_data_multivariate.csv"
+LOG_CSV_PATH = LOG_DIR / "reflector_training_metrics.csv"
+PREDICTOR_MODEL_DIR = MODEL_DIR / "patchtst_multivariate"
+PREDICTOR_PATH = PREDICTOR_MODEL_DIR / "predictor.pth"
+SCALER_PATH = PREDICTOR_MODEL_DIR / "scaler.joblib"
+REFLECTOR_MODEL_DIR = MODEL_DIR / "ppo_reflector_multivariate"
+REFLECTOR_PATH = REFLECTOR_MODEL_DIR / "reflector_model.zip"
+VEC_NORMALIZE_PATH = REFLECTOR_MODEL_DIR / "vec_normalize.pkl"
+
+# --- Data Generation (IEEE 9-Bus System with Wind) ---
+NUM_BUSES = 9
+GEN_BUS_INDICES = [0, 1, 2]  # Buses connected to generators
+TARGET_NODE_INDEX = 0  # Target node with the wind turbine (Bus 1 -> Gen 1)
+T_SPAN_END = 500
+N_POINTS = 50000
+REALISTIC_MAPPING = True  # Use more realistic generator-to-bus frequency mapping
+
+WIND_THETA = 0.15
+WIND_MU = 0.8
+# CRITICAL FIX: Increase wind noise magnitude significantly
+WIND_SIGMA = 0.8  # Previous: 0.3
+
+# Load disturbance
+DISTURBANCE_BUS_IDX = 6
+DISTURBANCE_START_TIME = 100.0
+DISTURBANCE_END_TIME = 120.0
+# CRITICAL FIX: Increase disturbance magnitude significantly
+DISTURBANCE_MAGNITUDE = 1.5  # Previous: -0.5
+
+# --- Data Preprocessing ---
+TRAIN_SPLIT = 0.7
+VAL_SPLIT = 0.15
+
+# --- PatchTST Predictor (Multivariate) ---
+CONTEXT_LENGTH = 168
+PREDICTION_LENGTH = 96
+PATCH_LENGTH = 16
+STRIDE = 8
+D_MODEL = 64
+N_HEADS = 8
+N_LAYERS = 3
+DROPOUT = 0.2
+INPUT_SIZE = NUM_BUSES
+
+# --- Predictor Training ---
+PREDICTOR_BATCH_SIZE = 32
+PREDICTOR_EPOCHS = 50
+PREDICTOR_LR = 4e-5
+PREDICTOR_WEIGHT_DECAY = 1e-4
+PREDICTOR_GRAD_CLIP_NORM = 1.0
+VAE_BETA = 0.05
+EARLY_STOPPING_PATIENCE = 10
+
+# --- PPO Reflector & Environment ---
+RL_STATE_HISTORY_SUMMARY_DIM = D_MODEL
+RL_STATE_DIM = RL_STATE_HISTORY_SUMMARY_DIM + PREDICTION_LENGTH * 3 + 1
+RL_ACTION_DIM = 1
+MAX_ADJUSTMENT = 0.15
+STABILITY_PENALTY_WEIGHT = 0.1
+REWARD_CLIP_RANGE = (-5.0, 5.0)
+
+# --- Reflector Training ---
+PPO_TOTAL_TIMESTEPS = 300_000
+PPO_LR = 1e-4
+PPO_N_STEPS = 4096
+PPO_BATCH_SIZE = 256
+PPO_N_EPOCHS = 10
+PPO_GAMMA = 0.99
+PPO_GAE_LAMBDA = 0.95
+PPO_CLIP_RANGE = 0.2
+PPO_ENT_COEF = 0.01
+PPO_MAX_GRAD_NORM = 0.5
+
+# --- Device ---
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+
+
+================================================================================
+[9] FILE: /home/terigen/luosc/0806/src/data_generator.py
+================================================================================
+import numpy as np
+import pandas as pd
+from scipy.integrate import solve_ivp
+import matplotlib.pyplot as plt
+import logging
+from src.config import *
+
+
+def get_ieee9_bus_data():
+    """Returns standard IEEE 9-bus system parameters."""
+    gen_data = {
+        "H": np.array([23.64, 6.4, 3.01]),  # Inertia constants
+        # CRITICAL FIX: Reduce damping to make the system more sensitive
+        "D": np.array([0.005, 0.005, 0.005]),  # Damping coefficients, Previous: [0.01, 0.01, 0.01]
+        "P_m": np.array([0.716, 1.63, 0.85]),  # Mechanical power input
+        "E": np.array([1.025, 1.025, 1.025]),  # Internal voltages
+    }
+    Y_bus = np.array(
+        [
+            [1.0 - 0.0j, -0.2 - 0.5j, -0.3 - 0.4j, 0, -0.5 + 0.1j, 0, 0, 0, 0],
+            [-0.2 - 0.5j, 1.5 - 0.0j, -0.4 - 0.3j, 0, 0, -0.9 + 0.2j, 0, 0, 0],
+            [
+                -0.3 - 0.4j,
+                -0.4 - 0.3j,
+                2.0 - 0.0j,
+                -0.6 - 0.2j,
+                0,
+                0,
+                -0.7 + 0.1j,
+                0,
+                0,
+            ],
+            [0, 0, -0.6 - 0.2j, 1.2 - 0.0j, -0.3 - 0.1j, -0.3 - 0.1j, 0, 0, 0],
+            [
+                -0.5 + 0.1j,
+                0,
+                0,
+                -0.3 - 0.1j,
+                1.8 - 0.0j,
+                -0.4 - 0.3j,
+                0,
+                -0.6 + 0.1j,
+                0,
+            ],
+            [
+                0,
+                -0.9 + 0.2j,
+                0,
+                -0.3 - 0.1j,
+                -0.4 - 0.3j,
+                2.1 - 0.0j,
+                0,
+                0,
+                -0.5 + 0.1j,
+            ],
+            [0, 0, -0.7 + 0.1j, 0, 0, 0, 1.4 - 0.0j, -0.3 - 0.2j, -0.4 - 0.2j],
+            [0, 0, 0, 0, -0.6 + 0.1j, 0, -0.3 - 0.2j, 1.6 - 0.0j, -0.7 - 0.1j],
+            [0, 0, 0, 0, 0, -0.5 + 0.1j, -0.4 - 0.2j, -0.7 - 0.1j, 2.0 - 0.0j],
+        ],
+        dtype=np.complex64,
+    )
+    load_data = {"P_L": np.array([0, 0, 0, 0, 1.25, 0.9, 1.0, 0, 0])}
+    return gen_data, Y_bus, load_data
+
+
+def swing_equation_system(t, y, gen_data, Y_bus, load_data, wind_Pm, disturbance_Pl):
+    """Defines the system of swing equations for the power grid."""
+    num_gen = len(gen_data["H"])
+    delta = y[0:num_gen]
+    omega = y[num_gen:]
+    P_e = np.zeros(num_gen)
+    E = gen_data["E"]
+
+    for i in range(num_gen):
+        for j in range(NUM_BUSES):
+            V_j = 1.0
+            mag_Y_ij = np.abs(Y_bus[i, j])
+            angle_Y_ij = np.angle(Y_bus[i, j])
+            delta_j = delta[j] if j < num_gen else 0
+            P_e[i] += E[i] * V_j * mag_Y_ij * np.cos(delta[i] - delta_j - angle_Y_ij)
+
+    P_m = gen_data["P_m"].copy()
+    P_m[0] = wind_Pm(t)
+
+    P_L = load_data["P_L"].copy()
+    if DISTURBANCE_START_TIME <= t <= DISTURBANCE_END_TIME:
+        P_L[DISTURBANCE_BUS_IDX] += disturbance_Pl
+
+    P_m_net = P_m - P_L[GEN_BUS_INDICES]
+    d_delta_dt = omega
+    d_omega_dt = (P_m_net - P_e - gen_data["D"] * omega) / (2 * gen_data["H"])
+    return np.concatenate((d_delta_dt, d_omega_dt))
+
+
+def generate_grid_data():
+    """Generates and saves the multivariate power grid time-series data."""
+    logging.info("--- Generating complex multivariate grid data ---")
+    gen_data, Y_bus, load_data = get_ieee9_bus_data()
+    num_gen = len(gen_data["H"])
+
+    dt = T_SPAN_END / N_POINTS
+    wind_process = np.zeros(N_POINTS)
+    wind_process[0] = WIND_MU
+    for i in range(1, N_POINTS):
+        dW = np.random.normal(0, np.sqrt(dt))
+        wind_process[i] = (
+            wind_process[i - 1]
+            + WIND_THETA * (WIND_MU - wind_process[i - 1]) * dt
+            + WIND_SIGMA * dW
+        )
+    t_eval = np.linspace(0, T_SPAN_END, N_POINTS)
+
+    def wind_Pm_interp(t):
+        return np.interp(t, t_eval, wind_process)
+
+    y0 = np.zeros(2 * num_gen)
+    logging.info("Solving coupled swing equations for the 9-bus system...")
+    sol = solve_ivp(
+        swing_equation_system,
+        [0, T_SPAN_END],
+        y0,
+        t_eval=t_eval,
+        args=(gen_data, Y_bus, load_data, wind_Pm_interp, DISTURBANCE_MAGNITUDE),
+        method="RK45",
+    )
+
+    omega_gen = sol.y[num_gen:]
+    bus_freq_dev = np.zeros((N_POINTS, NUM_BUSES))
+
+    if REALISTIC_MAPPING:
+        logging.info(
+            "Using realistic mapping for bus frequencies based on electrical distance."
+        )
+        admittance_mag = np.abs(Y_bus)
+        elec_distance = 1.0 / (admittance_mag + 1e-9)
+        weights = 1.0 / (elec_distance + 1e-9)
+
+        for i in range(NUM_BUSES):
+            bus_weights = weights[i, GEN_BUS_INDICES]
+            normalized_weights = bus_weights / np.sum(bus_weights)
+            weighted_omega = np.dot(normalized_weights, omega_gen)
+            bus_freq_dev[:, i] = weighted_omega
+    else:
+        logging.info("Using simplified mapping for bus frequencies.")
+        bus_freq_dev[:, 0:5] = omega_gen[0, :][:, np.newaxis]
+        bus_freq_dev[:, 5:7] = omega_gen[1, :][:, np.newaxis]
+        bus_freq_dev[:, 7:9] = omega_gen[2, :][:, np.newaxis]
+
+    col_names = [f"bus_{i+1}_freq_dev" for i in range(NUM_BUSES)]
+    df = pd.DataFrame(bus_freq_dev, columns=col_names)
+    df.insert(0, "time", sol.t)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    df.to_csv(DATA_PATH, index=False)
+    logging.info(f"Multivariate grid data generated and saved to {DATA_PATH}")
+
+    plt.figure(figsize=(15, 8))
+    for i in range(NUM_BUSES):
+        plt.plot(
+            df["time"],
+            df[f"bus_{i+1}_freq_dev"],
+            label=f"Bus {i+1} Freq Dev",
+            alpha=0.7,
+        )
+    plt.title("Generated Grid Frequency Deviation (9-Bus System with Wind)")
+    plt.xlabel("Time (s)")
+    plt.ylabel("Frequency Deviation (p.u.)")
+    plt.legend(loc="upper right", ncol=3)
+    plt.grid(True, linestyle="--", alpha=0.6)
+    plt.tight_layout()
+    plot_path = DATA_DIR / "generated_multivariate_data_plot.png"
+    plt.savefig(plot_path)
+    logging.info(f"Data plot saved to {plot_path}")
+    plt.close()
+
+
+================================================================================
+[10] FILE: /home/terigen/luosc/0806/src/environment.py
+================================================================================
+import gymnasium as gym
+import numpy as np
+import torch
+from src.config import *
+from src.models import PredictorWithUncertainty
+
+
+class ReflectiveEnv(gym.Env):
+    """
+    A custom Gym environment for the Reflector agent.
+    """
+
+    metadata = {"render_modes": ["human"]}
+
+    def __init__(self, data, predictor_model, scaler):
+        super().__init__()
+        self.data = data
+        self.predictor = predictor_model.to(DEVICE).eval()
+        self.scaler = scaler
+        self.scaled_data = self.scaler.transform(self.data)
+
+        self.action_space = gym.spaces.Box(
+            low=-1.0, high=1.0, shape=(RL_ACTION_DIM,), dtype=np.float32
+        )
+        self.observation_space = gym.spaces.Box(
+            low=-np.inf, high=np.inf, shape=(RL_STATE_DIM,), dtype=np.float32
+        )
+
+        self.start_step = CONTEXT_LENGTH
+        self.end_step = len(self.scaled_data) - PREDICTION_LENGTH
+        self.current_step = self.start_step
+        self.cumulative_mse = 0.0
+
+    def _get_state(self):
+        """Constructs the state for the current timestep."""
+        history = self.scaled_data[
+            self.current_step - CONTEXT_LENGTH : self.current_step
+        ]
+        with torch.no_grad():
+            history_tensor = (
+                torch.tensor(history, dtype=torch.float32).unsqueeze(0).to(DEVICE)
+            )
+            raw_prediction, mu, log_var, history_summary = self.predictor(
+                history_tensor
+            )
+            raw_prediction, mu, log_var, history_summary = (
+                raw_prediction.squeeze(0).cpu().numpy(),
+                mu.squeeze(0).cpu().numpy(),
+                log_var.squeeze(0).cpu().numpy(),
+                history_summary.squeeze(0).cpu().numpy(),
+            )
+
+        state = np.concatenate(
+            [
+                history_summary,
+                raw_prediction,
+                mu,
+                log_var,
+                np.atleast_1d(np.tanh(self.cumulative_mse)),
+            ]
+        )
+        return state, raw_prediction, mu, log_var
+
+    def reset(self, seed=None, options=None):
+        super().reset(seed=seed)
+        self.current_step = self.start_step
+        self.cumulative_mse = 0.0
+        state, _, _, _ = self._get_state()
+        return state, {}
+
+    def step(self, action):
+        """Execute one step in the environment."""
+        state, raw_prediction, mu, log_var = self._get_state()
+        action_value = np.tanh(action[0])
+
+        epsilon = np.random.normal(size=mu.shape)
+        sampled_uncertainty = mu + np.exp(0.5 * log_var) * epsilon
+        adjustment = np.clip(
+            action_value * sampled_uncertainty, -MAX_ADJUSTMENT, MAX_ADJUSTMENT
+        )
+        final_prediction = raw_prediction + adjustment
+
+        ground_truth = self.scaled_data[
+            self.current_step : self.current_step + PREDICTION_LENGTH, TARGET_NODE_INDEX
+        ]
+
+        mse_raw = np.mean((raw_prediction - ground_truth) ** 2)
+        mse_final = np.mean((final_prediction - ground_truth) ** 2)
+
+        improvement_reward = mse_raw - mse_final
+        stability_penalty = STABILITY_PENALTY_WEIGHT * np.mean(np.square(adjustment))
+        reward = improvement_reward - stability_penalty
+        reward = np.clip(reward, REWARD_CLIP_RANGE[0], REWARD_CLIP_RANGE[1])
+
+        self.cumulative_mse += mse_final
+        self.current_step += 1
+        done = self.current_step >= self.end_step
+
+        next_state = (
+            self._get_state()[0]
+            if not done
+            else np.zeros(self.observation_space.shape, dtype=np.float32)
+        )
+
+        info = {
+            "improvement": improvement_reward,
+            "mse_final": mse_final,
+            "reward": reward,
+            "stability_penalty": stability_penalty,
+            "action_value": action_value,
+        }
+        return next_state, float(reward), done, False, info
+
+
+================================================================================
+[11] FILE: /home/terigen/luosc/0806/src/inference.py
+================================================================================
+import pandas as pd
+import numpy as np
+import joblib
+import matplotlib.pyplot as plt
+from tqdm import tqdm
+from sklearn.metrics import mean_squared_error, mean_absolute_error
+from stable_baselines3 import PPO
+from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
+from stable_baselines3.common.env_util import make_vec_env
+import logging
+import torch
+from src.config import *
+from src.models import PredictorWithUncertainty
+from src.environment import ReflectiveEnv
+
+
+def run_inference(n_samples: int = 100):
+    """Phase 3: Run inference on the test set and visualize results."""
+    logging.info("--- Phase 3: Running Inference on Multivariate Data ---")
+    logging.info("Loading test data, scaler, and trained models...")
+    try:
+        df = pd.read_csv(DATA_PATH).drop(columns=["time"])
+        full_data = df.values
+        scaler = joblib.load(SCALER_PATH)
+
+        predictor_model = PredictorWithUncertainty().to(DEVICE)
+
+        logging.info(
+            "Performing dummy forward pass to initialize predictor head for inference..."
+        )
+        dummy_input = torch.randn(1, CONTEXT_LENGTH, INPUT_SIZE).to(DEVICE)
+        with torch.no_grad():
+            predictor_model(dummy_input)
+
+        predictor_model.load_state_dict(torch.load(PREDICTOR_PATH, map_location=DEVICE))
+        predictor_model.eval()
+        logging.info("Predictor model loaded successfully after initialization.")
+
+        reflector_model = PPO.load(str(REFLECTOR_PATH), device=DEVICE)
+        logging.info("Models loaded successfully.")
+    except FileNotFoundError as e:
+        logging.error(
+            f"Failed to load required file: {e}. Please ensure all models are trained."
+        )
+        return
+
+    train_size = int(len(full_data) * TRAIN_SPLIT)
+    val_size = int(len(full_data) * VAL_SPLIT)
+    test_data = full_data[train_size + val_size :]
+    logging.info(f"Test set size: {len(test_data)} data points.")
+
+    eval_env = make_vec_env(
+        ReflectiveEnv,
+        n_envs=1,
+        env_kwargs={
+            "data": test_data,
+            "predictor_model": predictor_model,
+            "scaler": scaler,
+        },
+    )
+    eval_env = VecNormalize.load(str(VEC_NORMALIZE_PATH), eval_env)
+    eval_env.training = False
+    eval_env.norm_reward = False
+    logging.info(
+        f"Evaluation environment created and normalization stats loaded from {VEC_NORMALIZE_PATH}."
+    )
+
+    ground_truths, raw_predictions, final_predictions_samples = [], [], []
+    action_values, adjustments = [], []
+
+    obs = eval_env.reset()
+    num_steps = len(test_data) - CONTEXT_LENGTH - PREDICTION_LENGTH + 1
+
+    logging.info(f"Running model on test set for {num_steps} steps...")
+    for i in tqdm(range(num_steps)):
+        action, _ = reflector_model.predict(obs, deterministic=True)
+
+        unwrapped_env = eval_env.envs[0].unwrapped
+        _, raw_pred_scaled, mu, log_var = unwrapped_env._get_state()
+
+        action_value = np.tanh(action[0])
+
+        step_predictions_scaled, step_adjustments = [], []
+        for _ in range(n_samples):
+            epsilon = np.random.normal(size=mu.shape)
+            sampled_uncertainty = mu + np.exp(0.5 * log_var) * epsilon
+            adjustment = np.clip(
+                action_value * sampled_uncertainty, -MAX_ADJUSTMENT, MAX_ADJUSTMENT
+            )
+            final_pred_scaled = raw_pred_scaled + adjustment
+            step_predictions_scaled.append(final_pred_scaled)
+            step_adjustments.append(adjustment)
+
+        obs, _, _, _ = eval_env.step(action)
+
+        current_step_in_data = CONTEXT_LENGTH + i
+        gt_unscaled = test_data[
+            current_step_in_data : current_step_in_data + PREDICTION_LENGTH,
+            TARGET_NODE_INDEX,
+        ]
+
+        dummy_raw = np.zeros((PREDICTION_LENGTH, NUM_BUSES))
+        dummy_raw[:, TARGET_NODE_INDEX] = raw_pred_scaled
+        raw_pred_unscaled = scaler.inverse_transform(dummy_raw)[:, TARGET_NODE_INDEX]
+
+        final_preds_unscaled = []
+        for p_scaled in step_predictions_scaled:
+            dummy_final = np.zeros((PREDICTION_LENGTH, NUM_BUSES))
+            dummy_final[:, TARGET_NODE_INDEX] = p_scaled
+            final_preds_unscaled.append(
+                scaler.inverse_transform(dummy_final)[:, TARGET_NODE_INDEX]
+            )
+
+        mean_adjustment = np.mean(step_adjustments, axis=0)
+        dummy_adj = np.zeros((PREDICTION_LENGTH, NUM_BUSES))
+        dummy_adj[:, TARGET_NODE_INDEX] = mean_adjustment
+        zero_line = np.zeros_like(dummy_adj)
+        mean_adjustment_unscaled = (
+            scaler.inverse_transform(dummy_adj)[:, TARGET_NODE_INDEX]
+            - scaler.inverse_transform(zero_line)[:, TARGET_NODE_INDEX]
+        )
+
+        ground_truths.append(gt_unscaled)
+        raw_predictions.append(raw_pred_unscaled)
+        final_predictions_samples.append(final_preds_unscaled)
+        action_values.append(np.full(PREDICTION_LENGTH, action_value))
+        adjustments.append(mean_adjustment_unscaled)
+
+    if not ground_truths:
+        logging.warning("No predictions were generated. Aborting inference analysis.")
+        return
+
+    gt_flat = np.concatenate(ground_truths)
+    raw_flat = np.concatenate(raw_predictions)
+    final_mean_flat = np.concatenate(
+        [np.mean(p, axis=0) for p in final_predictions_samples]
+    )
+    action_values_flat = np.concatenate(action_values)
+    adjustments_flat = np.concatenate(adjustments)
+
+    logging.info(
+        "\n"
+        + "=" * 80
+        + "\n--- Quantitative Performance (Full Test Set) ---\n"
+        + "-" * 80
+    )
+    mse_raw = mean_squared_error(gt_flat, raw_flat)
+    mse_final = mean_squared_error(gt_flat, final_mean_flat)
+    mae_raw = mean_absolute_error(gt_flat, raw_flat)
+    mae_final = mean_absolute_error(gt_flat, final_mean_flat)
+    improvement_mse = ((mse_raw - mse_final) / mse_raw * 100) if mse_raw > 0 else 0
+    improvement_mae = ((mae_raw - mae_final) / mae_raw * 100) if mae_raw > 0 else 0
+
+    logging.info(
+        f"| Metric                | Predictor Only (Raw) | Reflector (Adjusted) | Improvement |"
+    )
+    logging.info(
+        f"|-----------------------|----------------------|----------------------|-------------|"
+    )
+    logging.info(
+        f"| Mean Squared Error    | {mse_raw:<20.8f} | {mse_final:<20.8f} | {improvement_mse:>10.2f}% |"
+    )
+    logging.info(
+        f"| Mean Absolute Error   | {mae_raw:<20.8f} | {mae_final:<20.8f} | {improvement_mae:>10.2f}% |"
+    )
+    logging.info("=" * 80 + "\n")
+
+    plot_start_index = 200 * PREDICTION_LENGTH
+    plot_len = 500
+    plot_end_index = plot_start_index + plot_len
+
+    if len(gt_flat) <= plot_end_index:
+        plot_start_index = 0
+        plot_len = min(len(gt_flat), 500)
+        plot_end_index = plot_len
+
+    plot_indices = range(plot_len)
+
+    gt_plot = gt_flat[plot_start_index:plot_end_index]
+    raw_plot = raw_flat[plot_start_index:plot_end_index]
+    final_mean_plot = final_mean_flat[plot_start_index:plot_end_index]
+    action_values_plot = action_values_flat[plot_start_index:plot_end_index]
+    adjustments_plot = adjustments_flat[plot_start_index:plot_end_index]
+
+    final_std_flat = np.concatenate(
+        [np.std(p, axis=0) for p in final_predictions_samples]
+    )
+    final_std_plot = final_std_flat[plot_start_index:plot_end_index]
+
+    fig, axs = plt.subplots(
+        2, 1, figsize=(18, 12), sharex=True, gridspec_kw={"height_ratios": [3, 1]}
+    )
+
+    axs[0].plot(
+        plot_indices,
+        gt_plot,
+        label=f"Ground Truth (Bus {TARGET_NODE_INDEX+1})",
+        color="black",
+        zorder=5,
+        linewidth=2,
+    )
+    axs[0].plot(
+        plot_indices,
+        raw_plot,
+        label="Predictor Only (Raw)",
+        color="dodgerblue",
+        linestyle="--",
+    )
+    axs[0].plot(
+        plot_indices,
+        final_mean_plot,
+        label="Reflector (Mean Adjusted)",
+        color="crimson",
+    )
+    axs[0].fill_between(
+        plot_indices,
+        final_mean_plot - 1.96 * final_std_plot,
+        final_mean_plot + 1.96 * final_std_plot,
+        color="crimson",
+        alpha=0.2,
+        label="95% Confidence Interval",
+    )
+    axs[0].set_title(f"Prediction Comparison on Target Node {TARGET_NODE_INDEX+1}")
+    axs[0].set_ylabel("Frequency Deviation (p.u.)")
+    axs[0].legend()
+    axs[0].grid(True, linestyle="--", alpha=0.6)
+
+    ax2 = axs[1]
+    color1 = "darkorange"
+    ax2.set_ylabel("Action Value", color=color1)
+    ax2.plot(
+        plot_indices,
+        action_values_plot,
+        color=color1,
+        label="Action Value (from RL Agent)",
+        linestyle="-",
+    )
+    ax2.tick_params(axis="y", labelcolor=color1)
+    ax2.set_ylim(-1.1, 1.1)
+    ax2.grid(True, linestyle=":", alpha=0.5)
+
+    ax3 = ax2.twinx()
+    color2 = "green"
+    ax3.set_ylabel("Adjustment Value (p.u.)", color=color2)
+    ax3.plot(
+        plot_indices,
+        adjustments_plot,
+        color=color2,
+        label="Mean Adjustment",
+        linestyle=":",
+    )
+    ax3.tick_params(axis="y", labelcolor=color2)
+
+    axs[1].set_title("Reflector Agent Behavior")
+    axs[1].set_xlabel("Time Step")
+
+    fig.tight_layout()
+    plt.savefig(LOG_DIR / "inference_comparison_plot.png")
+    logging.info(f"Inference plot saved to {LOG_DIR / 'inference_comparison_plot.png'}")
+    plt.show()
+
+
+================================================================================
+[12] FILE: /home/terigen/luosc/0806/src/models.py
+================================================================================
+import torch
+import torch.nn as nn
+from transformers import PatchTSTConfig, PatchTSTForPrediction
+from stable_baselines3.common.policies import ActorCriticPolicy
+from typing import Tuple
+from src.config import *
+import logging
+
+
+class PredictorWithUncertainty(nn.Module):
+    """
+    PatchTST-based predictor with a VAE-style uncertainty head.
+    This version uses lazy initialization for the head to ensure dimensional
+    correctness regardless of the underlying model's internal shapes.
+    """
+    def __init__(self) -> None:
+        super().__init__()
+        self.patchtst_config = PatchTSTConfig(
+            prediction_length=PREDICTION_LENGTH,
+            context_length=CONTEXT_LENGTH,
+            num_input_channels=INPUT_SIZE,
+            patch_length=PATCH_LENGTH,
+            stride=STRIDE,
+            d_model=D_MODEL,
+            num_encoder_layers=N_LAYERS,
+            num_attention_heads=N_HEADS,
+            dropout=DROPOUT,
+            output_hidden_states=True,
+            output_attentions=False,
+        )
+        self.model = PatchTSTForPrediction(self.patchtst_config)
+        self.uncertainty_head = None
+
+    def _initialize_head(self, features: torch.Tensor):
+        """
+        Initializes the uncertainty head based on the actual feature dimension
+        from the first batch of data.
+        """
+        in_dim = features.shape[1]
+        self.uncertainty_head = nn.Sequential(
+            nn.Linear(in_dim, 256),
+            nn.ReLU(),
+            nn.Dropout(0.2),
+            nn.Linear(256, PREDICTION_LENGTH * 2),
+        ).to(features.device)
+        logging.info(f"Uncertainty head lazily initialized with input dimension {in_dim}.")
+        self.add_module('uncertainty_head', self.uncertainty_head)
+
+    def forward(
+        self, past_values: torch.Tensor
+    ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        """
+        Forward pass for the model.
+        """
+        outputs = self.model(past_values=past_values, output_hidden_states=True)
+        
+        prediction = outputs.prediction_outputs[..., TARGET_NODE_INDEX]
+        
+        last_hidden_state = outputs.hidden_states[-1]
+        
+        target_channel_hidden_state = last_hidden_state[:, :, TARGET_NODE_INDEX] if last_hidden_state.dim() == 4 else last_hidden_state
+        history_summary_features = target_channel_hidden_state.mean(dim=1)
+        
+        batch_size = last_hidden_state.size(0)
+        flattened_features = last_hidden_state.reshape(batch_size, -1)
+
+        if self.uncertainty_head is None:
+            self._initialize_head(flattened_features)
+        
+        mu_log_var = self.uncertainty_head(flattened_features)
+        mu, log_var = torch.chunk(mu_log_var, 2, dim=-1)
+
+        return prediction, mu, log_var, history_summary_features
+
+
+class ReflectorActorCriticPolicy(ActorCriticPolicy):
+    """Custom Actor-Critic policy network for the Reflector agent."""
+    def __init__(self, observation_space, action_space, lr_schedule, *args, **kwargs):
+        net_arch = {"pi": [256, 128], "vf": [256, 128]}
+        super().__init__(
+            observation_space,
+            action_space,
+            lr_schedule,
+            net_arch=net_arch,
+            activation_fn=nn.Tanh,
+            *args,
+            **kwargs,
+        )
+
+
+================================================================================
+[13] FILE: /home/terigen/luosc/0806/src/train_predictor.py
+================================================================================
+import torch
+import torch.nn.functional as F
+from torch.utils.data import DataLoader, Dataset
+import pandas as pd
+import numpy as np
+from sklearn.preprocessing import StandardScaler
+import joblib
+from tqdm import tqdm
+import logging
+from src.config import *
+from src.models import PredictorWithUncertainty
+
+
+def predictor_loss_function(prediction, target, mu, log_var, beta):
+    """
+    Combined loss function for the predictor with VAE uncertainty head.
+    """
+    mse_loss = F.mse_loss(prediction, target)
+
+    residual_error = target - prediction
+
+    variance = torch.exp(log_var)
+    uncertainty_nll_loss = F.gaussian_nll_loss(
+        residual_error, mu, variance, full=True, eps=1e-6
+    )
+    kl_divergence = -0.5 * torch.mean(1 + log_var - mu.pow(2) - log_var.exp())
+
+    total_loss = mse_loss + uncertainty_nll_loss + beta * kl_divergence
+    return total_loss, mse_loss, uncertainty_nll_loss, kl_divergence
+
+
+class MultivariateTimeSeriesDataset(Dataset):
+    """Dataset for multivariate time series forecasting."""
+
+    def __init__(self, data, context_length, prediction_length, target_node_index):
+        (
+            self.data,
+            self.context_length,
+            self.prediction_length,
+            self.target_node_index,
+        ) = (data, context_length, prediction_length, target_node_index)
+
+    def __len__(self):
+        return len(self.data) - self.context_length - self.prediction_length + 1
+
+    def __getitem__(self, idx):
+        context = self.data[idx : idx + self.context_length]
+        target_start = idx + self.context_length
+        target_end = target_start + self.prediction_length
+        target = self.data[target_start:target_end, self.target_node_index]
+        return torch.tensor(context, dtype=torch.float32), torch.tensor(
+            target, dtype=torch.float32
+        )
+
+
+def train_predictor():
+    """Phase 1: Train the multivariate predictor (PatchTST with uncertainty head)."""
+    logging.info("--- Phase 1: Training Multivariate Predictor (PatchTST) ---")
+    PREDICTOR_MODEL_DIR.mkdir(parents=True, exist_ok=True)
+
+    df = pd.read_csv(DATA_PATH).drop(columns=["time"])
+    data = df.values
+
+    train_size = int(len(data) * TRAIN_SPLIT)
+    val_size = int(len(data) * VAL_SPLIT)
+    train_data, val_data = data[:train_size], data[train_size : train_size + val_size]
+
+    scaler = StandardScaler()
+    train_data_scaled = scaler.fit_transform(train_data)
+    val_data_scaled = scaler.transform(val_data)
+    joblib.dump(scaler, SCALER_PATH)
+    logging.info(f"Scaler for {NUM_BUSES} nodes saved to {SCALER_PATH}")
+
+    train_dataset = MultivariateTimeSeriesDataset(
+        train_data_scaled, CONTEXT_LENGTH, PREDICTION_LENGTH, TARGET_NODE_INDEX
+    )
+    val_dataset = MultivariateTimeSeriesDataset(
+        val_data_scaled, CONTEXT_LENGTH, PREDICTION_LENGTH, TARGET_NODE_INDEX
+    )
+    train_loader = DataLoader(
+        train_dataset,
+        batch_size=PREDICTOR_BATCH_SIZE,
+        shuffle=True,
+        num_workers=4,
+        pin_memory=True,
+    )
+    val_loader = DataLoader(
+        val_dataset,
+        batch_size=PREDICTOR_BATCH_SIZE,
+        shuffle=False,
+        num_workers=4,
+        pin_memory=True,
+    )
+
+    model = PredictorWithUncertainty().to(DEVICE)
+    optimizer = torch.optim.AdamW(
+        model.parameters(), lr=PREDICTOR_LR, weight_decay=PREDICTOR_WEIGHT_DECAY
+    )
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer, T_max=PREDICTOR_EPOCHS
+    )
+
+    best_val_loss = float("inf")
+    patience_counter = 0
+
+    logging.info(
+        f"Starting predictor training on {DEVICE} for {PREDICTOR_EPOCHS} epochs..."
+    )
+    for epoch in range(PREDICTOR_EPOCHS):
+        model.train()
+        pbar = tqdm(train_loader, desc=f"Epoch {epoch+1}/{PREDICTOR_EPOCHS} [Train]")
+        for context, target in pbar:
+            context, target = context.to(DEVICE), target.to(DEVICE)
+
+            optimizer.zero_grad()
+            prediction, mu, log_var, _ = model(context)
+            loss, mse, nll, kl = predictor_loss_function(
+                prediction, target, mu, log_var, beta=VAE_BETA
+            )
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), PREDICTOR_GRAD_CLIP_NORM)
+            optimizer.step()
+            pbar.set_postfix(
+                loss=f"{loss.item():.4f}",
+                mse=f"{mse.item():.4f}",
+                nll=f"{nll.item():.4f}",
+            )
+
+        model.eval()
+        total_val_loss = 0.0
+        with torch.no_grad():
+            for context, target in val_loader:
+                context, target = context.to(DEVICE), target.to(DEVICE)
+                prediction, mu, log_var, _ = model(context)
+                loss, _, _, _ = predictor_loss_function(
+                    prediction, target, mu, log_var, beta=VAE_BETA
+                )
+                total_val_loss += loss.item()
+
+        avg_val_loss = total_val_loss / len(val_loader)
+        logging.info(f"Epoch {epoch+1}: Avg Validation Loss: {avg_val_loss:.6f}")
+
+        scheduler.step()
+
+        if avg_val_loss < best_val_loss:
+            best_val_loss = avg_val_loss
+            torch.save(model.state_dict(), PREDICTOR_PATH)
+            logging.info(
+                f"Model improved and saved to {PREDICTOR_PATH} (Val Loss: {best_val_loss:.6f})"
+            )
+            patience_counter = 0
+        else:
+            patience_counter += 1
+            if patience_counter >= EARLY_STOPPING_PATIENCE:
+                logging.info(
+                    f"Early stopping triggered after {patience_counter} epochs."
+                )
+                break
+
+        if DEVICE == "cuda":
+            torch.cuda.empty_cache()
+
+
+================================================================================
+[14] FILE: /home/terigen/luosc/0806/src/train_reflector.py
+================================================================================
+import pandas as pd
+import joblib
+import logging
+import torch
+from stable_baselines3 import PPO
+from stable_baselines3.common.env_util import make_vec_env
+from stable_baselines3.common.vec_env import VecNormalize
+from typing import Callable
+from src.config import *
+from src.models import PredictorWithUncertainty, ReflectorActorCriticPolicy
+from src.environment import ReflectiveEnv
+from src.callbacks import MetricsLoggerCallback
+
+
+def linear_schedule(initial_value: float) -> Callable[[float], float]:
+    """Linear learning rate schedule."""
+
+    def func(progress_remaining: float) -> float:
+        return progress_remaining * initial_value
+
+    return func
+
+
+def train_reflector():
+    """Phase 2: Train the Reflector agent using PPO."""
+    logging.info("--- Phase 2: Training Reflector on Multivariate Data ---")
+    REFLECTOR_MODEL_DIR.mkdir(parents=True, exist_ok=True)
+
+    logging.info("Loading data, scaler, and the pre-trained predictor...")
+    try:
+        df = pd.read_csv(DATA_PATH).drop(columns=["time"])
+        data = df.values
+        scaler = joblib.load(SCALER_PATH)
+
+        predictor_model = PredictorWithUncertainty().to(DEVICE)
+
+        logging.info("Performing dummy forward pass to initialize predictor head...")
+        dummy_input = torch.randn(1, CONTEXT_LENGTH, INPUT_SIZE).to(DEVICE)
+        with torch.no_grad():
+            predictor_model(dummy_input)
+
+        predictor_model.load_state_dict(torch.load(PREDICTOR_PATH, map_location=DEVICE))
+        predictor_model.eval()
+        logging.info("Predictor model loaded successfully after initialization.")
+
+    except FileNotFoundError as e:
+        logging.error(
+            f"Required file not found: {e}. Please run predictor training first."
+        )
+        return
+    except Exception as e:
+        logging.error(
+            f"An unexpected error occurred while loading the predictor model: {e}"
+        )
+        return
+
+    train_size = int(len(data) * TRAIN_SPLIT)
+    val_size = int(len(data) * VAL_SPLIT)
+    rl_data = data[train_size : train_size + val_size]
+    logging.info(
+        f"RL agent will be trained on the validation set ({len(rl_data)} data points)."
+    )
+
+    env_kwargs = {"data": rl_data, "predictor_model": predictor_model, "scaler": scaler}
+    env = make_vec_env(ReflectiveEnv, n_envs=1, env_kwargs=env_kwargs)
+    env = VecNormalize(env, norm_obs=True, norm_reward=True, gamma=PPO_GAMMA)
+    logging.info("Environment has been wrapped with VecNormalize.")
+
+    metrics_callback = MetricsLoggerCallback(log_path=LOG_CSV_PATH)
+    lr_schedule = linear_schedule(PPO_LR)
+
+    model = PPO(
+        ReflectorActorCriticPolicy,
+        env,
+        learning_rate=lr_schedule,
+        n_steps=PPO_N_STEPS,
+        batch_size=PPO_BATCH_SIZE,
+        n_epochs=PPO_N_EPOCHS,
+        gamma=PPO_GAMMA,
+        gae_lambda=PPO_GAE_LAMBDA,
+        clip_range=PPO_CLIP_RANGE,
+        ent_coef=PPO_ENT_COEF,
+        max_grad_norm=PPO_MAX_GRAD_NORM,
+        tensorboard_log=str(LOG_DIR / "ppo_tensorboard/"),
+        device=DEVICE,
+        verbose=1,
+    )
+
+    logging.info(f"Starting PPO training for {PPO_TOTAL_TIMESTEPS} total timesteps...")
+    model.learn(
+        total_timesteps=PPO_TOTAL_TIMESTEPS,
+        progress_bar=True,
+        callback=metrics_callback,
+    )
+
+    model.save(REFLECTOR_PATH)
+    env.save(VEC_NORMALIZE_PATH)
+    logging.info(f"PPO Reflector model saved to {REFLECTOR_PATH}")
+    logging.info(f"Normalization stats saved to {VEC_NORMALIZE_PATH}")
+
+
+================================================================================
+[15] FILE: /home/terigen/luosc/0806/src/utils.py
+================================================================================
+import logging
+import sys
+from pathlib import Path
+
+
+def setup_logging():
+    """Configures the logging for the application."""
+    from src.config import LOG_DIR
+
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    log_file_path = LOG_DIR / "runtime.log"
+
+    logger = logging.getLogger()
+    if logger.hasHandlers():
+        logger.handlers.clear()
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] [%(name)s:%(lineno)d] - %(message)s",
+        handlers=[
+            logging.FileHandler(log_file_path, mode="w"),
+            logging.StreamHandler(sys.stdout),
+        ],
+    )
+    logging.getLogger("matplotlib").setLevel(logging.WARNING)
+
+    logging.info("Logging configured. Log will be saved to %s", log_file_path)
+    return logger
+
+
